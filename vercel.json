@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build:static",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/app.html"
+    }
+  ]
+}

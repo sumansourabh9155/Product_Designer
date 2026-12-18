@@ -1,36 +1,27 @@
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import thumbAtlas from "../../../assets/pm-v3/thumb-atlas.png";
+import thumbCarter from "../../../assets/pm-v3/thumb-carter.png";
+import thumbPoppins from "../../../assets/pm-v3/thumb-poppins.png";
+import thumbSimfluent from "../../../assets/pm-v3/thumb-simfluent.png";
+import thumbGodiverse from "../../../assets/Godiverse/Banner.png";
+
+const THUMBS = {
+  "/carter": thumbCarter,
+  "/atlas": thumbAtlas,
+  "/poppins": thumbPoppins,
+  "/simfluent": thumbSimfluent,
+  "/GoDiverse": thumbGodiverse,
+};
+
 /**
- * The shared vocabulary for every case study.
+ * The shared vocabulary for every case study, in the v3 language of the
+ * product site: Schibsted Grotesk for everything structural, IBM Plex Mono for
+ * tracked-out labels, strong ink rules over hairlines, and a single redline
+ * accent. Same component API as before, so all five studies inherit it.
  *
- * All five pages had byte-identical private copies of Badge, StatCard,
- * IconCard and Decision — so "consistent" was a coincidence that held only
- * until someone edited one file. These are the same components, defined once.
- *
- * ── The type rule ───────────────────────────────────────────────────────
- *
- * Serif at display sizes, for chapter openings only. Everywhere else, Inter.
- *
- * These case studies are about enterprise software — a retail-media DSP, an
- * HR platform, a 130-clinic CMS. Setting their decision titles and their
- * metrics in Instrument Serif would give systems work a magazine-feature
- * voice, which is the wrong register for the content. It would also misuse
- * the face: Instrument Serif is a display cut, high contrast, drawn to be set
- * large. At 1.5rem on a card title it reads as decoration.
- *
- * So the serif carries the project name and the section heads — the points
- * where the portfolio's own voice opens a chapter, and the thread back to the
- * landing page. The analytical layer underneath it stays sans:
- *
- *   h1, h2 ................ font-display, 400
- *   h3, h4, metrics ....... font-ui, 500
- *
- * Case studies therefore use *less* serif than the landing page, deliberately.
- *
- * `font-heading`, which these pages used 78 times, was never defined in
- * tailwind.config — it silently resolved to the body font. The sans register
- * below is the one the pages have always rendered in; this just says so.
+ * Sized in px where it matters: this project sets `font-size: 14px` on the
+ * root, so Tailwind's rem scale is 0.875× of the design.
  */
 
 /* ── Eyebrow ─────────────────────────────────────────────────────────────
@@ -38,7 +29,7 @@ import { Link } from "react-router-dom";
    lime chip in monospace wrapped in [ brackets ]; six of those per page is a
    terminal UI, not a portfolio. */
 export const Badge = ({ children }) => (
-  <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-5">
+  <p className="mb-[18px] font-mono text-v3-label uppercase text-v3-redline-text">
     {children}
   </p>
 );
@@ -46,7 +37,7 @@ export const Badge = ({ children }) => (
 /* A marker inside a chapter — quieter again, so a decision doesn't read as a
    chapter of its own. */
 export const SubLabel = ({ children }) => (
-  <p className="text-[11px] uppercase tracking-[0.18em] text-ink-ghost mb-4">
+  <p className="mb-[14px] font-mono text-v3-label uppercase text-v3-text-3">
     {children}
   </p>
 );
@@ -57,7 +48,7 @@ export const SubLabel = ({ children }) => (
 export const SectionHead = ({ label, title, children, className = "" }) => (
   <div className={`max-w-3xl ${className}`}>
     {label && <Badge>{label}</Badge>}
-    <h2 className="font-display font-normal text-ink text-4xl md:text-5xl leading-[1.1] tracking-[-0.01em] [text-wrap:balance]">
+    <h2 className="font-grotesk text-[32px] font-medium leading-[1.08] tracking-[-0.8px] text-v3-text sm:text-v3-h2 [text-wrap:balance]">
       {title}
     </h2>
     {children && <div className="mt-6">{children}</div>}
@@ -74,10 +65,10 @@ export const Figure = ({ src, alt, caption, className = "" }) => (
       decoding="async"
       src={src}
       alt={alt}
-      className="rounded-sm w-full border border-line bg-surface-2"
+      className="w-full rounded-[4px] border border-v3-border bg-v3-sunk"
     />
     {caption && (
-      <figcaption className="text-ink-faint text-[0.8125rem] mt-4 max-w-2xl leading-[1.7]">
+      <figcaption className="mt-[10px] max-w-[840px] font-mono text-[12px] leading-[1.5] text-v3-text-2">
         {caption}
       </figcaption>
     )}
@@ -89,12 +80,12 @@ export const Figure = ({ src, alt, caption, className = "" }) => (
    glyph — it still helps the eye find the start of each block, which is what
    it was for, but six icon colours on one page was colour-coding nothing. */
 export const IconCard = ({ icon, title, children }) => (
-  <div className="border-t border-line pt-5">
-    {icon && <div className="text-ink-faint mb-3">{icon}</div>}
-    <h4 className="font-ui text-ink text-[0.9375rem] font-medium mb-2 leading-snug">
+  <div className="border-t border-v3-border-strong pt-[16px]">
+    {icon && <div className="mb-[10px] text-v3-redline-text">{icon}</div>}
+    <h4 className="mb-[6px] font-grotesk text-v3-h4 text-v3-text">
       {title}
     </h4>
-    <p className="text-ink-muted text-[0.8125rem] leading-[1.7]">{children}</p>
+    <p className="font-grotesk text-v3-body-s text-v3-text-2">{children}</p>
   </div>
 );
 
@@ -107,12 +98,12 @@ export const IconCard = ({ icon, title, children }) => (
    reason to stop. A result is the thing a recruiter is scanning for — it gets
    its own register, and a full-ink rule above it rather than a hairline. */
 export const StatCard = ({ value, label, icon }) => (
-  <div className="border-t-2 border-ink pt-6">
-    {icon && <div className="text-ink-faint mb-4">{icon}</div>}
-    <p className="font-ui font-medium text-ink text-[2.75rem] sm:text-[3.25rem] leading-[0.9] tracking-[-0.035em] tabular">
+  <div className="border-t border-v3-border-strong pt-[20px]">
+    {icon && <div className="mb-[12px] text-v3-redline-text">{icon}</div>}
+    <p className="font-grotesk text-v3-metric text-v3-text tabular">
       {value}
     </p>
-    <p className="text-[0.8125rem] text-ink-muted leading-[1.6] mt-4 max-w-[24ch]">{label}</p>
+    <p className="mt-[10px] max-w-[28ch] font-grotesk text-v3-body-s text-v3-text-2">{label}</p>
   </div>
 );
 
@@ -123,13 +114,13 @@ export const StatCard = ({ value, label, icon }) => (
 export const Decision = ({ n, icon, title, children, collapsible = false, open = false }) => {
   const head = (
     <>
-      <div className="flex items-center gap-3 mb-5">
-        {icon && <span className="text-ink-faint">{icon}</span>}
-        <span className="text-[11px] uppercase tracking-[0.18em] text-ink-ghost tabular">
-          Decision {String(n).padStart(2, "0")}
+      <div className="mb-[14px] flex items-center gap-[10px]">
+        {icon && <span className="text-v3-text-3">{icon}</span>}
+        <span className="font-mono text-v3-label uppercase text-v3-text-2 tabular">
+          <span className="text-v3-redline-text">{String(n).padStart(2, "0")}</span> — Decision
         </span>
       </div>
-      <h3 className="font-ui font-medium text-ink text-[1.5rem] md:text-[1.875rem] mb-5 max-w-3xl leading-[1.25] tracking-[-0.02em] [text-wrap:balance]">
+      <h3 className="mb-[16px] max-w-[840px] font-grotesk text-[22px] font-semibold leading-[1.25] tracking-[-0.22px] text-v3-text sm:text-[28px] sm:tracking-[-0.42px] [text-wrap:balance]">
         {title}
       </h3>
     </>
@@ -152,11 +143,11 @@ export const Decision = ({ n, icon, title, children, collapsible = false, open =
   }
 
   return (
-    <div className="mb-10 border-t border-line pt-6">
+    <div className="mb-[28px] border-t border-v3-border-strong pt-[22px]">
       {head}
       <details className="group" open={open}>
         <summary className="reveal-summary flex items-center justify-between gap-5 cursor-pointer py-2 text-left">
-          <span className="text-[0.9375rem] text-ink-muted group-hover:text-ink transition-colors">
+          <span className="font-grotesk text-[15px] font-medium text-v3-text underline decoration-from-font underline-offset-2 group-hover:decoration-v3-redline">
             <span className="group-open:hidden">Read the detail</span>
             <span className="hidden group-open:inline">Hide the detail</span>
           </span>
@@ -178,14 +169,14 @@ export const Decision = ({ n, icon, title, children, collapsible = false, open =
    definition list says the same thing without opening on a dashboard. */
 export const MetaList = ({ items, className = "", cols = "md:grid-cols-4" }) => (
   <dl
-    className={`grid grid-cols-2 ${cols} gap-x-8 gap-y-8 border-t border-line pt-8 ${className}`}
+    className={`grid grid-cols-2 ${cols} gap-x-[20px] gap-y-[20px] border-t border-v3-border-strong pt-[18px] ${className}`}
   >
     {items.map(({ term, value }) => (
       <div key={term}>
-        <dt className="text-[11px] uppercase tracking-[0.18em] text-ink-faint mb-2">
+        <dt className="mb-[6px] font-mono text-v3-label uppercase text-v3-text-3">
           {term}
         </dt>
-        <dd className="text-ink text-[0.9375rem] leading-snug">{value}</dd>
+        <dd className="font-grotesk text-v3-body-s text-v3-text">{value}</dd>
       </div>
     ))}
   </dl>
@@ -203,27 +194,27 @@ export const MetaList = ({ items, className = "", cols = "md:grid-cols-4" }) => 
 export const Finding = ({ value, title, icon, children }) => (
   // A lighter rule than StatCard's, and a smaller figure. These are the
   // problems; they set up the outcomes rather than competing with them.
-  <div className="border-t-2 border-ink/45 pt-5">
-    {icon && <div className="text-ink-faint mb-3">{icon}</div>}
-    <p className="font-ui font-medium text-ink text-[2rem] leading-[1.05] tracking-[-0.03em] tabular mb-3 [text-wrap:balance]">
+  <div className="border-t-2 border-v3-redline pt-[16px]">
+    {icon && <div className="mb-[10px] text-v3-text-3">{icon}</div>}
+    <p className="mb-[8px] font-grotesk text-[30px] font-medium leading-[1.05] tracking-[-0.9px] text-v3-text tabular [text-wrap:balance]">
       {value}
     </p>
-    <h4 className="font-ui font-medium text-ink text-[0.9375rem] leading-snug mb-2">
+    <h4 className="mb-[6px] font-grotesk text-v3-h4 text-v3-text">
       {title}
     </h4>
-    <p className="text-ink-muted text-[0.8125rem] leading-[1.7]">{children}</p>
+    <p className="font-grotesk text-v3-body-s text-v3-text-2">{children}</p>
   </div>
 );
 
 /* A quiet aside — an admission, a caveat, a note to the reader. */
 export const Note = ({ label, children, className = "" }) => (
-  <div className={`border-l-2 border-line-strong pl-5 py-1 max-w-3xl ${className}`}>
+  <div className={`max-w-[840px] bg-v3-sunk px-[20px] py-[16px] ${className}`}>
     {label && (
-      <p className="text-[11px] uppercase tracking-[0.18em] text-ink-faint mb-2">
+      <p className="mb-[6px] font-mono text-v3-label uppercase text-v3-text-3">
         {label}
       </p>
     )}
-    <p className="text-ink-muted text-[0.875rem] leading-[1.7]">{children}</p>
+    <p className="font-grotesk text-[16px] leading-[1.55] text-v3-text">{children}</p>
   </div>
 );
 
@@ -238,15 +229,24 @@ export const Note = ({ label, children, className = "" }) => (
    shipped project ends on "The outcome", one that was stopped ends on
    "Why it stopped", and neither has to pretend to be the other. */
 export const ShortVersion = ({ rows, label = "The short version", className = "" }) => (
-  <div className={`max-w-3xl border-t border-line pt-6 ${className}`}>
-    <p className="text-[11px] text-ink-faint tracking-[0.18em] uppercase mb-6">{label}</p>
-    <dl className="space-y-5">
-      {rows.map((row) => (
-        <div key={row.k} className="flex flex-col sm:flex-row gap-1 sm:gap-6">
-          <dt className="text-[11px] text-ink-faint uppercase tracking-[0.18em] sm:w-36 shrink-0 sm:pt-1">
+  <div className={`w-full ${className}`}>
+    <p className="mb-[12px] font-mono text-v3-label uppercase text-v3-text-2">{label}</p>
+    <dl className="w-full bg-v3-sunk px-[20px] py-[8px] sm:px-[28px]">
+      {rows.map((row, i) => (
+        <div
+          key={row.k}
+          className={`flex flex-col gap-[4px] py-[16px] sm:flex-row sm:gap-[24px] ${
+            i === rows.length - 1 ? "" : "border-b border-v3-border"
+          }`}
+        >
+          <dt
+            className={`font-mono text-v3-label uppercase sm:w-[160px] sm:shrink-0 sm:pt-[3px] ${
+              i === 2 ? "text-v3-redline-text" : "text-v3-text-3"
+            }`}
+          >
             {row.k}
           </dt>
-          <dd className="text-ink-muted text-sm leading-relaxed">{row.v}</dd>
+          <dd className="min-w-px flex-1 font-grotesk text-[16px] leading-[1.55] text-v3-text">{row.v}</dd>
         </div>
       ))}
     </dl>
@@ -258,19 +258,19 @@ export const ShortVersion = ({ rows, label = "The short version", className = ""
    Anchors, not state: they survive a page reload, they can be linked to
    directly, and they work with the browser's own back button. */
 export const Contents = ({ items, className = "" }) => (
-  <nav aria-label="On this page" className={`border-t border-line pt-6 ${className}`}>
-    <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-5">
+  <nav aria-label="On this page" className={`border-t border-v3-border-strong pt-[16px] ${className}`}>
+    <p className="mb-[14px] font-mono text-v3-label uppercase text-v3-text-3">
       On this page
     </p>
-    <ol className="flex flex-wrap gap-x-7 gap-y-3">
+    <ol className="flex flex-wrap gap-x-[28px] gap-y-[10px]">
       {items.map(({ to, label }, i) => (
-        <li key={to} className="flex items-baseline gap-2">
-          <span className="text-[11px] text-ink-ghost tabular">
+        <li key={to} className="flex items-baseline gap-[8px]">
+          <span className="font-mono text-[12px] text-v3-redline-text tabular">
             {String(i + 1).padStart(2, "0")}
           </span>
           <a
             href={`#${to}`}
-            className="text-[0.9375rem] text-ink border-b border-line-strong hover:border-ink transition-colors pb-0.5"
+            className="font-grotesk text-[15px] font-medium text-v3-text underline decoration-from-font underline-offset-2 hover:decoration-v3-redline"
           >
             {label}
           </a>
@@ -296,9 +296,9 @@ export const Contents = ({ items, className = "" }) => (
    The marker is a rotating plus, which reads as "more" in a page that has
    no other icons. */
 export const Reveal = ({ summary, children, className = "" }) => (
-  <details className={`group border-t border-line ${className}`}>
+  <details className={`group border-t border-v3-border ${className}`}>
     <summary className="reveal-summary flex items-center justify-between gap-5 cursor-pointer py-4 text-left">
-      <span className="text-[0.9375rem] text-ink-muted group-hover:text-ink transition-colors">
+      <span className="font-grotesk text-[15px] font-medium text-v3-text-2 transition-colors group-hover:text-v3-text">
         {summary}
       </span>
       <span
@@ -313,32 +313,38 @@ export const Reveal = ({ summary, children, className = "" }) => (
 );
 
 /* ── End-of-page link to the next study ──────────────────────────────────
-   The lime pill went the way of the one in the nav. This is the same control
-   the landing page uses for "Read the case study". The title is serif: it is
-   the name of the next chapter, which is exactly what the serif is for. */
-export const NextCase = ({ to, title }) => (
-  <section className="bg-surface px-6 py-16">
-    <div className="max-w-6xl mx-auto border-t border-line pt-10">
-      <Link
-        to={to}
-        className="group flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
-      >
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-3">
-            Next case study
-          </p>
-          <p className="font-display font-normal text-ink text-[1.75rem] sm:text-[2.125rem] leading-[1.15] tracking-[-0.01em] [text-wrap:balance] max-w-2xl">
-            {title}
-          </p>
-        </div>
-        <span className="shrink-0 inline-flex items-center gap-2 bg-ink text-surface px-6 py-3 rounded-full text-[0.9375rem] font-medium group-hover:bg-ink-soft transition-colors duration-200">
-          Read it
-          <ArrowRight
-            size={16}
-            className="group-hover:translate-x-0.5 transition-transform duration-200"
-          />
-        </span>
-      </Link>
-    </div>
-  </section>
-);
+   The v3 next-case card: a strong rule, the mono kicker, the next title at H2
+   size with an underlined affordance, and the case's poster beside it. */
+export const NextCase = ({ to, title }) => {
+  const thumb = THUMBS[to];
+  return (
+    <section className="bg-v3-paper px-[20px] pb-[56px] pt-[56px] md:px-[32px] lg:px-0 lg:pb-[72px] lg:pt-[72px]">
+      <div className="mx-auto max-w-[1240px]">
+        <Link
+          to={to}
+          className="group flex flex-col items-start gap-[24px] border-t border-v3-border-strong pt-[32px] lg:flex-row lg:items-center lg:justify-between lg:gap-[80px]"
+        >
+          <div className="flex max-w-[640px] flex-col gap-[14px]">
+            <p className="font-mono text-v3-label uppercase text-v3-text-2">Next case study</p>
+            <p className="font-grotesk text-[30px] font-medium leading-[1.08] tracking-[-0.75px] text-v3-text sm:text-v3-h2 [text-wrap:balance]">
+              {title}
+            </p>
+            <p className="font-grotesk text-[16px] font-medium text-v3-text underline decoration-from-font underline-offset-4 group-hover:decoration-v3-redline">
+              Read the case study →
+            </p>
+          </div>
+          {thumb && (
+            <img
+              src={thumb}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-[4px] border border-v3-border object-cover lg:w-[480px] lg:shrink-0"
+              style={{ aspectRatio: "480 / 300" }}
+            />
+          )}
+        </Link>
+      </div>
+    </section>
+  );
+};

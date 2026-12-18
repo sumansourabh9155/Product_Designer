@@ -162,7 +162,7 @@ const FigureRow = ({ items, caption, cols = "sm:grid-cols-3", width = "", phone 
                         <img loading="lazy" decoding="async" src={it.src} alt={it.alt} className="rounded-sm w-full border border-line bg-surface-2" />
                     )}
                     {it.label && (
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-ink-ghost mt-2.5 text-center">{it.label}</p>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-ghost mt-2.5 text-center">{it.label}</p>
                     )}
                 </div>
             ))}
@@ -176,7 +176,7 @@ const FigureRow = ({ items, caption, cols = "sm:grid-cols-3", width = "", phone 
 // Verbatim product copy — the voice system made visible.
 const Voice = ({ who, children }) => (
     <div className="border-l-2 border-line-strong pl-5 py-1">
-        <p className={`text-[10px] uppercase tracking-[0.18em] mb-2 ${who === "spotter" ? "text-ink-faint" : "text-ink-faint"}`}>
+        <p className={`font-mono text-[10px] uppercase tracking-[0.04em] mb-2 ${who === "spotter" ? "text-ink-faint" : "text-ink-faint"}`}>
             {who === "spotter" ? "The Spotter" : "The Steady Hand"}
         </p>
         <p className="text-ink-soft text-sm leading-relaxed italic">{children}</p>
@@ -190,15 +190,15 @@ const Persona = ({ name, meta, types, feels, converts }) => (
         <p className="text-ink-faint text-xs mb-4">{meta}</p>
         <dl className="space-y-3">
             <div>
-                <dt className="text-[10px] uppercase tracking-[0.18em] text-ink-ghost mb-1">Types</dt>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.04em] text-ink-ghost mb-1">Types</dt>
                 <dd className="text-ink-soft text-xs leading-relaxed italic">&ldquo;{types}&rdquo;</dd>
             </div>
             <div>
-                <dt className="text-[10px] uppercase tracking-[0.18em] text-ink-ghost mb-1">Arrives feeling</dt>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.04em] text-ink-ghost mb-1">Arrives feeling</dt>
                 <dd className="text-ink-muted text-xs leading-relaxed">{feels}</dd>
             </div>
             <div>
-                <dt className="text-[10px] uppercase tracking-[0.18em] text-ink-faint mb-1">What converts them</dt>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.04em] text-ink-faint mb-1">What converts them</dt>
                 <dd className="text-ink-soft text-xs leading-relaxed">{converts}</dd>
             </div>
         </dl>
@@ -225,14 +225,14 @@ const Poppins = () => {
             <main id="main">
 
             {/* ================= HERO ================= */}
-            <section className="bg-surface bg-plusgrid pt-32 pb-24 px-6">
-                <div className="max-w-6xl mx-auto">
+            <section className="bg-surface pt-[48px] lg:pt-[72px] pb-24 px-6">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Left-aligned, on the page's own margin — the rest of the
                         site never centres a column. */}
                     <div className="max-w-3xl mb-12">
                         <Badge>iOS &middot; Consumer Fintech &middot; Conversational UI</Badge>
 
-                        <h1 className="font-display text-[3.25rem] md:text-7xl font-normal text-ink tracking-[-0.02em] leading-[0.95] mb-6">
+                        <h1 className="font-display text-[3.25rem] md:text-7xl font-medium text-ink tracking-[-0.02em] leading-[0.95] mb-6">
                             Poppins
                         </h1>
                         <p className="text-lg text-ink-muted leading-[1.6] max-w-2xl">
@@ -341,11 +341,11 @@ const Poppins = () => {
 
             {/* ================= PROTOTYPES ================= */}
             <section id="prototypes" className="scroll-mt-24 bg-cream py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8">
                         <div className="max-w-2xl">
                             <Badge>Try It</Badge>
-                            <h2 className="font-display text-3xl md:text-4xl font-normal text-ink leading-tight mb-3">
+                            <h2 className="font-display text-3xl md:text-4xl font-medium text-ink leading-tight mb-3 tracking-[-0.025em]">
                                 Three working prototypes.
                             </h2>
                             <p className="text-ink-muted text-base leading-relaxed">
@@ -374,7 +374,7 @@ const Poppins = () => {
                                     <h3 className="text-ink font-semibold text-base mb-1.5">{p.name}</h3>
                                     <p className="text-ink-muted text-xs leading-relaxed">{p.desc}</p>
                                 </div>
-                                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-ink-faint">
+                                <span className="font-mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.04em] text-ink-faint">
                                     Open prototype
                                     <ExternalLink size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                                 </span>
@@ -387,10 +387,10 @@ const Poppins = () => {
 
             {/* ================= PROBLEM ================= */}
             <section id="problem" className="scroll-mt-24 bg-surface py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-16">
                         <Badge>The Problem</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Nobody wants a dashboard.{" "}
                             <span className="text-ink-muted">They want to stop worrying.</span>
                         </h2>
@@ -428,10 +428,10 @@ const Poppins = () => {
 
             {/* ================= MARKET RESEARCH ================= */}
             <section id="research" className="scroll-mt-24 bg-cream py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-12">
                         <Badge>Research &mdash; The Market</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             We started by proving{" "}
                             <span className="text-ink-muted">we weren&apos;t needed.</span>
                         </h2>
@@ -454,9 +454,9 @@ const Poppins = () => {
                             <table className="w-full min-w-[680px] text-sm border border-line rounded-sm overflow-hidden">
                                 <thead>
                                     <tr className="bg-surface-3/70">
-                                        <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">Product</th>
-                                        <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">Strength</th>
-                                        <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">The gap we saw</th>
+                                        <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">Product</th>
+                                        <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">Strength</th>
+                                        <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">The gap we saw</th>
                                     </tr>
                                 </thead>
                                 <tbody className="text-ink-muted">
@@ -549,10 +549,10 @@ const Poppins = () => {
 
             {/* ================= SEGMENTS + PERSONAS ================= */}
             <section className="bg-surface py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-12">
                         <Badge>Research &mdash; Who We Designed For</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Four segments, ranked &mdash;{" "}
                             <span className="text-ink-muted">then written against by name.</span>
                         </h2>
@@ -573,7 +573,7 @@ const Poppins = () => {
                             <div key={s.p} className={`rounded-sm p-6 border ${s.state === "v1 focus" ? "bg-ink/[0.04] border-ink/25" : "bg-surface-3/70 border-line"}`}>
                                 <div className="flex items-center justify-between mb-3">
                                     <span className="text-[11px] text-ink-ghost tabular">{s.p}</span>
-                                    <span className={`text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 rounded-full border ${s.state === "v1 focus" ? "text-surface border-ink bg-ink" : "text-ink-faint border-line bg-surface-3/70"}`}>
+                                    <span className={`font-mono text-[10px] uppercase tracking-[0.04em] px-2 py-0.5 rounded-[4px] border ${s.state === "v1 focus" ? "text-surface border-ink bg-ink" : "text-ink-faint border-line bg-surface-3/70"}`}>
                                         {s.state}
                                     </span>
                                 </div>
@@ -635,7 +635,7 @@ const Poppins = () => {
                     </Reveal>
 
                     <div className="border-l-2 border-ink/70 pl-6 max-w-3xl">
-                        <p className="text-ink-faint text-[11px] uppercase tracking-[0.18em] mb-2">The constraint this produced</p>
+                        <p className="font-mono text-ink-faint text-[11px] uppercase tracking-[0.04em] mb-2">The constraint this produced</p>
                         <p className="text-ink text-base leading-relaxed">
                             James generated the single most useful rule in the project:{" "}
                             <span className="italic">if the second message says &ldquo;connect your account to find
@@ -649,10 +649,10 @@ const Poppins = () => {
 
             {/* ================= EMOTIONAL REGISTER ================= */}
             <section className="bg-cream py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-10">
                         <Badge>Research &mdash; Emotional State</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             People arrive in one of four states.{" "}
                             <span className="text-ink-muted">None of them want to be labelled.</span>
                         </h2>
@@ -725,10 +725,10 @@ const Poppins = () => {
 
             {/* ================= DISCOVERY ================= */}
             <section className="bg-surface py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-4">
                         <Badge>Discovery</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             It started on a wall,{" "}
                             <span className="text-ink-muted">not in Figma.</span>
                         </h2>
@@ -759,7 +759,7 @@ const Poppins = () => {
                         <h3 className="font-ui text-2xl font-medium text-ink mb-6">Two findings that shaped the interface</h3>
                         <div className="space-y-6">
                             <div className="border-t border-line pt-5">
-                                <p className="text-[10px] uppercase tracking-[0.18em] text-ink-faint mb-2">Finding 01</p>
+                                <p className="font-mono text-[10px] uppercase tracking-[0.04em] text-ink-faint mb-2">Finding 01</p>
                                 <p className="text-ink font-medium text-sm mb-2">A blank prompt box intimidates people.</p>
                                 <p className="text-ink-muted text-sm leading-relaxed">
                                     &ldquo;What would you like to ask?&rdquo; is a design failure disguised as
@@ -769,7 +769,7 @@ const Poppins = () => {
                                 </p>
                             </div>
                             <div className="border-t border-line pt-5">
-                                <p className="text-[10px] uppercase tracking-[0.18em] text-ink-faint mb-2">Finding 02</p>
+                                <p className="font-mono text-[10px] uppercase tracking-[0.04em] text-ink-faint mb-2">Finding 02</p>
                                 <p className="text-ink font-medium text-sm mb-2">Chat has to be omnipresent <em>and</em> omni-aware.</p>
                                 <p className="text-ink-muted text-sm leading-relaxed">
                                     A chat that forgets where you are makes you re-explain yourself. If someone is
@@ -786,10 +786,10 @@ const Poppins = () => {
 
             {/* ================= THE LOOP ================= */}
             <section id="architecture" className="scroll-mt-24 bg-cream py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-4">
                         <Badge>Architecture</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             One loop the whole product hangs off.
                         </h2>
                         <p className="text-ink-muted text-base leading-relaxed mb-5">
@@ -855,10 +855,10 @@ const Poppins = () => {
 
             {/* ================= DECISIONS ================= */}
             <section id="decisions" className="scroll-mt-24 bg-surface py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-14">
                         <Badge>Design Decisions</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight tracking-[-0.025em]">
                             Seven decisions that defined the product.
                         </h2>
                     </div>
@@ -943,7 +943,7 @@ const Poppins = () => {
                         </div>
 
                         <div className="border-l-2 border-line-strong pl-5 max-w-3xl">
-                            <p className="text-ink-ghost text-[11px] uppercase tracking-[0.18em] mb-2">The test every line had to pass</p>
+                            <p className="font-mono text-ink-ghost text-[11px] uppercase tracking-[0.04em] mb-2">The test every line had to pass</p>
                             <p className="text-ink-muted text-sm leading-relaxed">
                                 Does this sound like someone who has seen everything and is surprised by none of it
                                 &mdash; or does it sound like an app?
@@ -978,9 +978,9 @@ const Poppins = () => {
                             <table className="w-full min-w-[560px] text-sm border border-line rounded-sm overflow-hidden">
                                 <thead>
                                     <tr className="bg-surface-3/70">
-                                        <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">Model</th>
-                                        <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">Structure</th>
-                                        <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">Effect</th>
+                                        <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">Model</th>
+                                        <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">Structure</th>
+                                        <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">Effect</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1055,7 +1055,7 @@ const Poppins = () => {
                                 <div key={s.t} className="border-t border-line pt-5">
                                     <div className="flex items-start justify-between gap-3 mb-2">
                                         <p className="text-ink font-semibold text-sm">{s.t}</p>
-                                        <span className="text-[10px] uppercase tracking-[0.18em] text-ink-faint border border-violet-400/25 bg-violet-500/10 px-2 py-0.5 rounded-full whitespace-nowrap">{s.p}</span>
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-ink-faint border border-violet-400/25 bg-violet-500/10 px-2 py-0.5 rounded-[4px] whitespace-nowrap">{s.p}</span>
                                     </div>
                                     <p className="text-ink-faint text-xs mb-2">Triggered by: <span className="text-ink-muted">{s.w}</span></p>
                                     <p className="text-ink-muted text-xs leading-relaxed">{s.d}</p>
@@ -1241,10 +1241,10 @@ const Poppins = () => {
 
             {/* ================= INSTRUMENTATION ================= */}
             <section className="bg-cream py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-10">
                         <Badge>How We&apos;d Know It Worked</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Every target came with{" "}
                             <span className="text-ink-muted">a diagnosis for missing it.</span>
                         </h2>
@@ -1260,9 +1260,9 @@ const Poppins = () => {
                         <table className="w-full min-w-[720px] text-sm border border-line rounded-sm overflow-hidden">
                             <thead>
                                 <tr className="bg-surface-3/70">
-                                    <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">Signal</th>
-                                    <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">Target</th>
-                                    <th className="text-left p-4 text-[11px] uppercase tracking-[0.18em] text-ink-faint font-medium">If it came in low, the design conclusion</th>
+                                    <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">Signal</th>
+                                    <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">Target</th>
+                                    <th className="font-mono text-left p-4 text-[11px] uppercase tracking-[0.04em] text-ink-faint font-medium">If it came in low, the design conclusion</th>
                                 </tr>
                             </thead>
                             <tbody className="text-ink-muted">
@@ -1323,10 +1323,10 @@ const Poppins = () => {
 
             {/* ================= SITE ================= */}
             <section className="bg-surface py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-4">
                         <Badge>Marketing Site</Badge>
-                        <h2 className="font-display text-3xl md:text-4xl font-normal text-ink leading-tight mb-4">
+                        <h2 className="font-display text-3xl md:text-4xl font-medium text-ink leading-tight mb-4 tracking-[-0.025em]">
                             Same promise, different room.
                         </h2>
                         <p className="text-ink-muted text-base leading-relaxed">
@@ -1347,10 +1347,10 @@ const Poppins = () => {
 
             {/* ================= THE KILL ================= */}
             <section id="stopped" className="scroll-mt-24 bg-cream py-16 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl">
                         <Badge>The Decision to Stop</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             We had a product.{" "}
                             <span className="text-ink-muted">We didn&apos;t have a wedge.</span>
                         </h2>
@@ -1376,7 +1376,7 @@ const Poppins = () => {
                         </p>
 
                         <div className="border-l-2 border-ink/70 pl-6 mb-10">
-                            <p className="text-ink-faint text-[11px] uppercase tracking-[0.18em] mb-3">What I&apos;d do differently</p>
+                            <p className="font-mono text-ink-faint text-[11px] uppercase tracking-[0.04em] mb-3">What I&apos;d do differently</p>
                             <p className="text-ink text-base leading-relaxed">
                                 We validated the <em>experience</em> exhaustively and the <em>wedge</em> late. Testing
                                 the differentiator in two weeks &mdash; before three months of design &mdash; would

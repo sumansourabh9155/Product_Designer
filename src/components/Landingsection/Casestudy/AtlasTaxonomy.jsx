@@ -95,7 +95,7 @@ const AtlasTaxonomy = () => {
       <div className="p-8 md:p-12 relative z-10">
         <div className="space-y-8">
           <div className="space-y-3 max-w-3xl">
-            <h3 className="text-[11px] text-ink-faint tracking-[0.18em] uppercase mb-2">Relational Taxonomy</h3>
+            <h3 className="font-mono text-[11px] text-ink-faint tracking-[0.04em] uppercase mb-2">Relational Taxonomy</h3>
             <h3 className="font-ui text-3xl font-medium text-ink">
               Building the taxonomy that connects<br />
               <span className="text-ink-muted font-light">services, specialists, and locations.</span>
@@ -160,7 +160,7 @@ const AtlasTaxonomy = () => {
                     {type.name}
                   </h5>
                   {type.details.length > 0 && (
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-ink-faint">Has Ext. Details</span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-ink-faint">Has Ext. Details</span>
                   )}
                 </div>
                 {activeTypeId === type.id && type.details.length > 0 && (
@@ -208,7 +208,7 @@ const AtlasTaxonomy = () => {
               // Was a near-black panel left over from the dark build — a black
               // card mid-page, and accent-ink on it measured 3.1:1, under AA.
               <div key={idx} className="flex-1 min-w-[200px] border-t border-line pt-5">
-                <div className="text-ink-faint text-[11px] uppercase tracking-[0.18em] mb-3">{meta.label}</div>
+                <div className="font-mono text-ink-faint text-[11px] uppercase tracking-[0.04em] mb-3">{meta.label}</div>
                 <div className="flex flex-wrap gap-2">
                   {meta.values.map((val, vIdx) => (
                     <span key={vIdx} className="text-[0.8125rem] text-ink-soft border-b border-line pb-0.5">

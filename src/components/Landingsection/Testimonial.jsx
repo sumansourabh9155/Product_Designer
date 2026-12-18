@@ -19,7 +19,7 @@ const Testimonial = memo(() => {
             className="bg-cream py-24 px-6"
         >
             <div className="max-w-6xl mx-auto">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-12">
+                <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-faint mb-12">
                     What people I&apos;ve worked with say
                 </p>
 
@@ -39,7 +39,7 @@ const Testimonial = memo(() => {
                         {/* The quote carries the serif, so it reads as a voice
                             rather than as another UI heading. */}
                         <blockquote
-                            className="font-display font-normal text-ink text-[1.75rem] sm:text-[2.375rem] leading-[1.25] tracking-[-0.01em]"
+                            className="font-display font-medium text-ink text-[1.75rem] sm:text-[2.375rem] leading-[1.25] tracking-[-0.025em]"
                             style={{ hangingPunctuation: "first", textIndent: "-0.42em" }}
                         >
                             &ldquo;He is the person who, if he commits,{" "}

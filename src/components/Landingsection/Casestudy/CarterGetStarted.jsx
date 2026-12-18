@@ -287,7 +287,7 @@ const CarterGetStarted = () => {
 
 const Header = () => (
     <div className="max-w-2xl mb-5">
-        <p className="text-[11px] text-ink-faint tracking-[0.18em] uppercase mb-3">
+        <p className="font-mono text-[11px] text-ink-faint tracking-[0.04em] uppercase mb-3">
             The Get Started flow
         </p>
         <h3 className="font-ui text-2xl md:text-3xl font-medium text-ink leading-snug mb-3">

@@ -111,10 +111,10 @@ const BeforeAfterSlider = ({ beforeSrc, afterSrc, beforeAlt, afterAlt }) => {
             </div>
 
             {/* Labels */}
-            <span className="absolute top-3 left-3 text-[11px] uppercase tracking-[0.18em] text-ink/70 bg-surface-3/80 px-2 py-0.5 rounded pointer-events-none">
+            <span className="font-mono absolute top-3 left-3 text-[11px] uppercase tracking-[0.04em] text-ink/70 bg-surface-3/80 px-2 py-0.5 rounded pointer-events-none">
                 Before
             </span>
-            <span className="absolute top-3 right-3 text-[11px] uppercase tracking-[0.18em] text-ink-faint bg-surface-3/80 px-2 py-0.5 rounded pointer-events-none">
+            <span className="font-mono absolute top-3 right-3 text-[11px] uppercase tracking-[0.04em] text-ink-faint bg-surface-3/80 px-2 py-0.5 rounded pointer-events-none">
                 After
             </span>
         </div>
@@ -170,8 +170,8 @@ const CarterEcosystem = () => {
             <main id="main">
 
             {/* ================= HERO ================= */}
-            <section className="bg-surface bg-plusgrid pt-32 pb-24 px-6">
-                <div className="max-w-6xl mx-auto">
+            <section className="bg-surface pt-[48px] lg:pt-[72px] pb-24 px-6">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Left-aligned, on the page's own margin — the rest of the
                         site never centres a column. */}
                     <div className="max-w-3xl mb-10">
@@ -184,7 +184,7 @@ const CarterEcosystem = () => {
                             </svg>
                         </div>
                         <Badge>B2B SaaS &middot; Ad Tech &middot; Retail Media</Badge>
-                        <h1 className="font-display text-[3.25rem] md:text-7xl font-normal text-ink tracking-[-0.02em] leading-[0.95] mb-6">
+                        <h1 className="font-display text-[3.25rem] md:text-7xl font-medium text-ink tracking-[-0.02em] leading-[0.95] mb-6">
                             Carter <span className="text-ink-faint">Ecosystem</span>
                         </h1>
                         <p className="text-lg text-ink-muted leading-[1.6] max-w-2xl">
@@ -306,7 +306,7 @@ const CarterEcosystem = () => {
 
             {/* ================= WHY I HAD PM AUTHORITY ================= */}
             <section id="context" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Product tour first: the Get Started flow doubles as the
                         introduction to the platform, so it runs ahead of the role
                         and the decisions rather than being buried among them. */}
@@ -314,7 +314,7 @@ const CarterEcosystem = () => {
 
                     <div className="max-w-3xl mb-14">
                         <Badge>01 &mdash; Context &amp; My Role</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Two designers. Twelve integrations.{" "}
                             <span className="text-ink-muted">Research to shipped UI.</span>
                         </h2>
@@ -401,14 +401,14 @@ const CarterEcosystem = () => {
 
             {/* ================= PHASE 1 ================= */}
             <section id="phase-1" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Phase Divider */}
                     <div className="flex items-center gap-6 mb-14">
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">
                             Phase 01
                         </div>
                         <div className="h-px bg-surface-3 flex-grow"></div>
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">
                             Redesign &amp; Design System
                         </div>
                     </div>
@@ -576,7 +576,7 @@ const CarterEcosystem = () => {
                     {/* Strategic Bet */}
                     <div className="max-w-3xl mb-14">
                         <Badge>02 &mdash; The Call I Made</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             The team wanted features.{" "}
                             <span className="text-ink-muted">
                                 I pushed to fix activation first.
@@ -997,7 +997,7 @@ const CarterEcosystem = () => {
 
                         {/* What didn't work */}
                         <div className="mt-8 border-l-2 border-line-strong pl-5 max-w-3xl">
-                            <p className="text-ink-ghost text-[11px] uppercase tracking-[0.18em] mb-2">
+                            <p className="font-mono text-ink-ghost text-[11px] uppercase tracking-[0.04em] mb-2">
                                 What didn&apos;t work first
                             </p>
                             <p className="text-ink-muted text-sm leading-relaxed">
@@ -1083,14 +1083,14 @@ const CarterEcosystem = () => {
 
             {/* ================= PHASE 2 ================= */}
             <section id="phase-2" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Phase Divider */}
                     <div className="flex items-center gap-6 mb-14">
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">
                             Phase 02
                         </div>
                         <div className="h-px bg-surface-3 flex-grow"></div>
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">
                             Features &amp; Flow Optimization
                         </div>
                     </div>
@@ -1261,7 +1261,7 @@ const CarterEcosystem = () => {
                     {/* Strategic Bet */}
                     <div className="max-w-3xl mb-14">
                         <Badge>05 &mdash; Scaling The Bet</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Phase 1 earned trust.{" "}
                             <span className="text-ink-muted">
                                 I used it to expand the platform.
@@ -1286,7 +1286,7 @@ const CarterEcosystem = () => {
                     {/* Context */}
                     <div className="max-w-3xl mb-14">
                         <Badge>Phase 2 — Cross-Network Features</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             One platform.{" "}
                             <span className="text-ink-muted">Every retail ad network.</span>
                         </h2>
@@ -1468,7 +1468,7 @@ const CarterEcosystem = () => {
 
                         {/* The assistant, screen by screen */}
                         <div className="mt-10">
-                            <p className="text-[11px] text-ink-faint uppercase tracking-[0.18em] mb-4">
+                            <p className="font-mono text-[11px] text-ink-faint uppercase tracking-[0.04em] mb-4">
                                 The flow, screen by screen
                             </p>
                             <CarterAiSlider />
@@ -1602,10 +1602,10 @@ const CarterEcosystem = () => {
             </section>
             {/* ================= CLOSING ================= */}
             <section id="reflection" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl">
                         <Badge>09 &mdash; What I&apos;d Do Differently</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-8">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-8 tracking-[-0.025em]">
                             The hardest call wasn&apos;t a screen.{" "}
                             <span className="text-ink-muted">
                                 It was asking the team to stop building.

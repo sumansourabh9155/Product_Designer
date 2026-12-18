@@ -204,7 +204,7 @@ const DoubleDiamond = () => {
 
                   <div className="flex justify-center mb-5">
 
-                     <div className="inline-flex items-center gap-3 border border-accent-ink/35 bg-accent/15 px-5 py-2 rounded-full">
+                     <div className="inline-flex items-center gap-3 border border-accent-ink/35 bg-accent/15 px-5 py-2 rounded-[4px]">
 
                         <span className="w-2 h-2 bg-accent-ink rounded-full" />
 
@@ -335,7 +335,7 @@ const DoubleDiamond = () => {
                   <div className="w-32 h-px bg-gradient-to-r from-transparent to-accent-ink/40" />
 
 
-                  <div className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-line bg-surface-3/60">
+                  <div className="flex items-center gap-2 px-4 py-1.5 rounded-[4px] border border-line bg-surface-3/60">
 
                      <span className="w-1.5 h-1.5 bg-accent rounded-full" />
 
@@ -359,7 +359,7 @@ const DoubleDiamond = () => {
 
                   <div className="flex justify-center mb-5">
 
-                     <div className="inline-flex items-center gap-3 border border-line bg-surface-3/70 px-5 py-2 rounded-full">
+                     <div className="inline-flex items-center gap-3 border border-line bg-surface-3/70 px-5 py-2 rounded-[4px]">
 
                         <span className="w-2 h-2 bg-ink/60 rounded-full" />
 
@@ -666,7 +666,7 @@ const DoubleDiamond = () => {
 
                   <span className="w-8 h-px bg-line" />
 
-                  <span className="text-ink-ghost text-[9px] font-mono uppercase tracking-[0.25em]">
+                  <span className="text-ink-ghost text-[9px] font-mono uppercase tracking-[0.04em]">
                      Discover → Validate → Deliver → Measure → Repeat
                   </span>
 
@@ -883,7 +883,7 @@ const MobileTrack = ({
 
                                        <span
                                           key={detail}
-                                          className="text-[10px] border border-line bg-surface-3/70 px-2.5 py-1 rounded-full text-ink-muted"
+                                          className="text-[10px] border border-line bg-surface-3/70 px-2.5 py-1 rounded-[4px] text-ink-muted"
                                        >
                                           {detail}
                                        </span>

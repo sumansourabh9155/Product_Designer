@@ -83,7 +83,7 @@ const AtlasTemplates = () => {
               entirely, so it isn't one of the clinic archetypes shown here. */}
           <div className="mb-10">
             <h4 className="text-ink-muted uppercase tracking-widest text-xs font-semibold mb-2">The Architecture</h4>
-            <h2 className="font-display text-2xl md:text-4xl font-normal tracking-tight">
+            <h2 className="font-display text-2xl md:text-4xl font-medium tracking-tight">
               The 6 Templates
             </h2>
             <p className="text-ink-faint text-sm mt-3 max-w-md">
@@ -111,7 +111,7 @@ const AtlasTemplates = () => {
                         <h3 className={`text-xl font-bold transition-all duration-300 ${isActive ? 'text-ink' : 'text-ink-muted'}`}>
                           {item.title}
                         </h3>
-                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${item.accentColor} text-ink-muted`}>
+                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[4px] border ${item.accentColor} text-ink-muted`}>
                           {item.tag}
                         </span>
                       </div>

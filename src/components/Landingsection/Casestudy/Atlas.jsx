@@ -44,13 +44,13 @@ const AtlasEcosystem = () => {
             <main id="main">
 
             {/* ================= HERO ================= */}
-            <section className="bg-surface bg-plusgrid pt-32 pb-24 px-6">
-                <div className="max-w-6xl mx-auto">
+            <section className="bg-surface pt-[48px] lg:pt-[72px] pb-24 px-6">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Left-aligned, on the page's own margin — the rest of the
                         site never centres a column. */}
                     <div className="max-w-3xl mb-12">
                         <Badge>Veterinary healthcare &middot; 130-clinic network &middot; 0-to-1 Builder</Badge>
-                        <h1 className="font-display text-[3.25rem] md:text-7xl font-normal text-ink tracking-[-0.02em] leading-[0.95] mb-6">
+                        <h1 className="font-display text-[3.25rem] md:text-7xl font-medium text-ink tracking-[-0.02em] leading-[0.95] mb-6">
                             Atlas <span className="text-ink-faint">Veterinary Network</span>
                         </h1>
                         <p className="text-lg text-ink-muted leading-[1.6] max-w-2xl">
@@ -153,10 +153,10 @@ const AtlasEcosystem = () => {
 
             {/* ================= WHY I OWNED PRODUCT DECISIONS ================= */}
             <section id="role" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-14">
                         <Badge>How I Owned the Design</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             130 clinics. 3 phases.{" "}
                             <span className="text-ink-muted">Sole designer on an 8-person team.</span>
                         </h2>
@@ -215,13 +215,13 @@ const AtlasEcosystem = () => {
 
             {/* ================= PHASE 1 ================= */}
             <section id="phase-1" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
 
                     {/* Phase Divider */}
                     <div className="flex items-center gap-6 mb-14">
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">Phase 01</div>
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">Phase 01</div>
                         <div className="h-px bg-surface-3 flex-grow"></div>
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">Standardization</div>
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">Standardization</div>
                     </div>
 
                     {/* Concept Vector — Consolidation: chaos → order */}
@@ -266,7 +266,7 @@ const AtlasEcosystem = () => {
                     {/* Strategic Bet */}
                     <div className="max-w-3xl mb-14">
                         <Badge>The Strategic Bet</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             130 clinics wanted custom.{" "}
                             <span className="text-ink-muted">I standardized to 6 templates.</span>
                         </h2>
@@ -351,13 +351,13 @@ const AtlasEcosystem = () => {
 
             {/* ================= PHASE 2 ================= */}
             <section id="phase-2" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
 
                     {/* Phase Divider */}
                     <div className="flex items-center gap-6 mb-14">
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">Phase 02</div>
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">Phase 02</div>
                         <div className="h-px bg-surface-3 flex-grow"></div>
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">Relational CMS</div>
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">Relational CMS</div>
                     </div>
 
                     {/* Phase 02 Vector — relational data model: nodes → connected graph */}
@@ -411,7 +411,7 @@ const AtlasEcosystem = () => {
                     {/* Strategic Bet */}
                     <div className="max-w-3xl mb-14">
                         <Badge>The Strategic Bet</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Build vs. Buy.{" "}
                             <span className="text-ink-muted">Every off-the-shelf CMS failed the test.</span>
                         </h2>
@@ -516,13 +516,13 @@ const AtlasEcosystem = () => {
 
             {/* ================= PHASE 3 ================= */}
             <section id="phase-3" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
 
                     {/* Phase Divider */}
                     <div className="flex items-center gap-6 mb-14">
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">Phase 03</div>
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">Phase 03</div>
                         <div className="h-px bg-surface-3 flex-grow"></div>
-                        <div className="text-[11px] text-ink-ghost uppercase tracking-[0.18em] whitespace-nowrap">0-to-1 Site Builder</div>
+                        <div className="font-mono text-[11px] text-ink-ghost uppercase tracking-[0.04em] whitespace-nowrap">0-to-1 Site Builder</div>
                     </div>
 
                     {/* Phase 03 Vector — sprint backlog clogged → self-serve builder */}
@@ -573,7 +573,7 @@ const AtlasEcosystem = () => {
                     {/* Strategic Bet */}
                     <div className="max-w-3xl mb-14">
                         <Badge>The Strategic Bet</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Templates handled 90%.{" "}
                             <span className="text-ink-muted">The 10% was killing engineering.</span>
                         </h2>
@@ -618,7 +618,7 @@ const AtlasEcosystem = () => {
 
                     {/* What didn't work */}
                     <div className="mb-14 border-l-2 border-line-strong pl-5 max-w-3xl">
-                        <p className="text-ink-ghost text-[11px] uppercase tracking-[0.18em] mb-2">What didn&apos;t work first</p>
+                        <p className="font-mono text-ink-ghost text-[11px] uppercase tracking-[0.04em] mb-2">What didn&apos;t work first</p>
                         <p className="text-ink-muted text-sm leading-relaxed">
                             First version of the builder gave managers full section reordering. Result: pages with CTAs buried below the fold and hero sections mid-page.
                             Iterated: switched to <span className="text-ink font-medium">fixed structural zones with flexible content blocks inside them</span>. Layout integrity preserved, creative freedom maintained.
@@ -643,10 +643,10 @@ const AtlasEcosystem = () => {
 
             {/* ================= CLOSING ================= */}
             <section id="reflection" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl">
                         <Badge>The Real Story</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-8">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-8 tracking-[-0.025em]">
                             The layout was never the decision.{" "}
                             <span className="text-ink-muted">The data model was.</span>
                         </h2>

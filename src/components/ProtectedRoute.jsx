@@ -89,7 +89,7 @@ const ProtectedRoute = ({ children, correctPassword }) => {
         </div>
 
         {/* Heading */}
-        <h2 className="font-display text-3xl md:text-4xl font-normal text-center mb-3">
+        <h2 className="font-display text-3xl md:text-4xl font-medium text-center mb-3 tracking-[-0.025em]">
           This case study is protected
         </h2>
         <p className="text-ink-faint text-center text-sm mb-10">

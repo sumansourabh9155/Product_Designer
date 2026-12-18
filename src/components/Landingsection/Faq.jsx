@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { SectionHead } from "./pmUi";
 
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState(0); // First one open by default for engagement
@@ -60,79 +60,65 @@ const Faq = () => {
   };
 
   return (
-    <section aria-labelledby="faq-heading" className="bg-surface bg-dotfield py-24 px-6 relative overflow-hidden">
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="scroll-mt-[96px] pb-[64px] lg:pb-[112px]"
+    >
+      <SectionHead
+        index="06"
+        label="FAQ"
+        title={<span id="faq-heading">Before you reach out.</span>}
+        aside="The questions recruiters and hiring managers usually ask first, answered up front so a first call can go straight to the work."
+      />
 
-
-      {/* Same max-w-6xl measure and the same two-column split as Speaking, so
-          this section's left edge lands on the page's margin like every other.
-          It was max-w-3xl centred, which floated it inboard of everything and
-          was the one block breaking the page's alignment. */}
-      <div className="max-w-6xl mx-auto relative z-10 grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:items-start">
-
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-5">
-            FAQ
-          </p>
-          <h2 id="faq-heading" className="font-display text-4xl md:text-5xl font-normal text-ink leading-[1.1] mb-6 [text-wrap:balance]">
-            Before you <span className="text-ink-faint italic">reach out.</span>
-          </h2>
-          <p className="text-ink-muted text-[0.9375rem] leading-[1.7] max-w-md">
-            The questions recruiters and hiring managers usually ask first — answered up front, so we can skip straight to the work on our first call.
-          </p>
-        </div>
-
-        <div>
-
-        {/* Nine questions as hairline rows rather than nine bordered, filled,
-            shadowed cards with gaps between them. Same content, a third less
-            page, and it stops reading as a settings screen. */}
-        <div className="border-b border-line">
-          {faqData.map((faq, index) => {
-            const isOpen = openIndex === index;
-            const panelId = `faq-panel-${index}`;
-            const buttonId = `faq-button-${index}`;
-            return (
-              <div key={index} className="group border-t border-line">
-                <button
-                  id={buttonId}
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  className="flex items-center justify-between gap-6 w-full text-left py-5"
-                  onClick={() => toggleFaq(index)}
+      {/* Hairline rows under one strong rule, as every list on the page. */}
+      <div className="mt-[36px] border-b border-v3-border border-t border-t-v3-border-strong">
+        {faqData.map((faq, index) => {
+          const isOpen = openIndex === index;
+          const panelId = `faq-panel-${index}`;
+          const buttonId = `faq-button-${index}`;
+          return (
+            <div key={index} className={`group ${index === 0 ? "" : "border-t border-v3-border"}`}>
+              <button
+                id={buttonId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                className="flex w-full items-baseline gap-[16px] py-[18px] text-left"
+                onClick={() => toggleFaq(index)}
+              >
+                <span className="w-[28px] shrink-0 font-mono text-[12px] text-v3-redline-text">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-px flex-1 font-grotesk text-[17px] font-medium text-v3-text">
+                  {faq.question}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`shrink-0 font-mono text-[18px] leading-none text-v3-text-3 transition-transform duration-200 ${isOpen ? "rotate-45 text-v3-text" : "group-hover:text-v3-text"}`}
                 >
-                  <span className={`text-[1.0625rem] transition-colors ${isOpen ? "text-ink font-medium" : "text-ink-soft group-hover:text-ink"}`}>
-                    {faq.question}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-ink" : "text-ink-faint"}`}
-                  >
-                    {isOpen ? <Minus size={18} /> : <Plus size={18} />}
-                  </span>
-                </button>
+                  +
+                </span>
+              </button>
 
-                {/* `invisible` when closed, not just opacity-0 — otherwise a screen
-                    reader reads every answer straight through with no sense of
-                    which panel is actually open. */}
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 invisible"}`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="pb-6 pr-10 text-ink-muted leading-[1.7] text-[0.9375rem] max-w-2xl">
-                      {faq.answer}
-                    </p>
-                  </div>
+              {/* `invisible` when closed, not just opacity-0, so a screen
+                  reader doesn't read every answer straight through. */}
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}
+              >
+                <div className="overflow-hidden">
+                  <p className="max-w-[760px] pb-[22px] pl-[44px] pr-[40px] font-grotesk text-[16px] leading-[1.55] text-v3-text-2">
+                    {faq.answer}
+                  </p>
                 </div>
               </div>
-            );
-          })}
-          </div>
-        </div>
-
+            </div>
+          );
+        })}
       </div>
     </section>
   );

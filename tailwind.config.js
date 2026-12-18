@@ -7,62 +7,81 @@ export default {
   theme: {
     extend: {
       /**
-       * Landing-page editorial pairing.
+       * Type: the v3 pairing from the product site (sumansourabh.com).
        *
-       * Deliberately NOT wired to `font-heading`: that class is used 113 times
-       * across the site but was never defined, so it has always been a no-op.
-       * Defining it would restyle every case study at once. These are new
-       * tokens, applied only by the landing page components.
+       *   grotesk  Schibsted Grotesk — everything structural.
+       *   mono     IBM Plex Mono — the tracked-out label.
        *
-       *   display  the big statements. One weight, set large and light.
-       *   ui       everything else on the landing page: body, labels, buttons.
+       * `display` and `ui` are the older names, still used across the case
+       * studies. They now resolve to the same grotesk, so every page speaks
+       * the one language without touching each call site.
        */
       fontFamily: {
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
-        ui: ['Inter', 'system-ui', 'sans-serif'],
+        grotesk: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        display: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        ui: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
       },
+
       /**
-       * Light-theme semantic palette.
-       *
-       * The site was built dark with hardcoded values (bg-black, text-white,
-       * bg-white/5, #d6f928). These names replace them so the theme lives in
-       * one place rather than across ~2,000 class occurrences.
-       *
-       * Note the ink scale inverts the old one: on dark, gray-300 was the
-       * prominent tone and gray-600 the faintest. On light it is the reverse,
-       * so a straight class swap would have flipped every emphasis on the site.
+       * Type scale, named as in Figma. Figma reports letterSpacing as a
+       * percentage of the font size; each value below is the computed px.
        */
+      fontSize: {
+        'v3-display': ['72px', { lineHeight: '1.02', letterSpacing: '-2.52px', fontWeight: '500' }],
+        'v3-h1': ['56px', { lineHeight: '1.04', letterSpacing: '-1.68px', fontWeight: '500' }],
+        'v3-h2': ['42px', { lineHeight: '1.08', letterSpacing: '-1.05px', fontWeight: '500' }],
+        'v3-h3': ['24px', { lineHeight: '1.25', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'v3-h4': ['18px', { lineHeight: '1.35', letterSpacing: '0', fontWeight: '600' }],
+        'v3-metric': ['44px', { lineHeight: '1', letterSpacing: '-1.54px', fontWeight: '500' }],
+        'v3-body-l': ['19px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '400' }],
+        'v3-body': ['15px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '400' }],
+        'v3-body-s': ['14px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '400' }],
+        'v3-label': ['12px', { lineHeight: '1.4', letterSpacing: '0.48px', fontWeight: '500' }],
+      },
+
       colors: {
-        // Page and panel surfaces, lightest to most recessed.
-        surface: '#FFFFFF',
-        'surface-2': '#F7F7F4',
-        'surface-3': '#EFEFEA',
+        // v3 palette, verbatim from the Figma variables.
+        'v3-text': '#0e0e10',
+        'v3-text-2': '#56575c',
+        'v3-text-3': '#6e6f74',
+        'v3-paper': '#ffffff',
+        'v3-sunk': '#f4f4f1',
+        'v3-inverse': '#0e0e10',
+        'v3-on-inverse': '#ededea',
+        'v3-on-inverse-muted': '#a3a3a9',
+        'v3-border': '#e4e4e0',
+        'v3-border-strong': '#0e0e10',
+        'v3-border-inverse': '#2a2a2e',
 
-        // Warm stone, for the landing page's alternating bands. surface-2 is a
-        // neutral grey — next to white it reads as "slightly dirty" rather than
-        // as a deliberate tone. This has enough yellow to read as paper.
-        // Every ink tone clears AA on it (ink 16.7:1, accent-ink 5.0:1).
-        cream: '#F6F3EC',
+        // The one accent. `redline` is the pure fill; `redline-text` the
+        // darkened cut for type on paper (#ff4d00 is only ~2.6:1 on white);
+        // `redline-on-dark` the lifted cut for the inverse band.
+        'v3-redline': '#ff4d00',
+        'v3-redline-text': '#d63f00',
+        'v3-redline-on-dark': '#ff6a2b',
 
-        // Text, most prominent to faintest. The two quietest tones are darker
-        // than a direct swap from the dark theme would suggest: #9AA3AE read
-        // fine as dim text on black but only hits 2.6:1 on white.
-        ink: '#101418',
-        'ink-soft': '#283039',
-        'ink-muted': '#4B5563',
-        'ink-faint': '#5F6670',
-        'ink-ghost': '#666D77',
+        // Older semantic names, remapped onto the v3 palette so the long-form
+        // case studies inherit the new language without a rewrite.
+        surface: '#ffffff',
+        'surface-2': '#f4f4f1',
+        'surface-3': '#ecece7',
+        cream: '#f4f4f1',
 
-        // Hairlines.
-        line: 'rgba(0,0,0,0.10)',
-        'line-soft': 'rgba(0,0,0,0.06)',
-        'line-strong': 'rgba(0,0,0,0.16)',
+        ink: '#0e0e10',
+        'ink-soft': '#26262a',
+        'ink-muted': '#56575c',
+        'ink-faint': '#6e6f74',
+        'ink-ghost': '#6e6f74',
 
-        // Brand lime. Legible as a FILL with dark text on it, but only ~1.4:1
-        // against white — so anything that was text or a border in the dark
-        // theme uses accent-ink (~5.5:1 on white, passes AA).
-        accent: '#D6F928',
-        'accent-ink': '#5E7000',
+        line: '#e4e4e0',
+        'line-soft': '#efefeb',
+        'line-strong': '#b8b8b3',
+
+        // Was brand lime. Now the redline: tints of it (`bg-accent/15`) read as
+        // a warm wash, and `accent-ink` is the AA-safe text cut.
+        accent: '#ff4d00',
+        'accent-ink': '#d63f00',
       },
       animation: {
         'infinite-scroll': 'infinite-scroll 35s linear infinite',
@@ -77,4 +96,3 @@ export default {
   },
   plugins: [],
 }
-

@@ -1,8 +1,57 @@
 import { useState } from "react";
+
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import SeoHead from "../components/SeoHead";
-import { Mail, Linkedin, Clock, ArrowRight, ChevronDown } from "lucide-react";
+import samira from "../assets/Img/sam.png";
+import { Colophon, EMAIL, LINKEDIN } from "../components/Footer";
+import { Button, Container } from "../components/Landingsection/pmUi";
+
+/**
+ * Contact — the v3 contact page, with the designer pitch.
+ *
+ * The pitch and the details on the left, the form in a sunk panel on the
+ * right, and the mono colophon under it.
+ *
+ * This page ends on <Colophon /> rather than the shared <Footer />: the footer
+ * is itself a contact band, so using it here would print the ask twice on the one page that is already the ask. The
+ * design does the same.
+ *
+ * The Web3Forms submit is the one that was already wired up — the redesign
+ * changes what the form looks like, not where it posts.
+ */
+const DETAILS = [
+  { k: "Email", v: EMAIL, href: `mailto:${EMAIL}` },
+  { k: "LinkedIn", v: "linkedin.com/in/sumansourabh9155", href: LINKEDIN, external: true },
+  { k: "Availability", v: "Open to Product Designer roles · 30-day notice" },
+  { k: "Location", v: "Noida, India · remote or relocation" },
+];
+
+const SUBJECTS = [
+  "Full-time design role",
+  "Contract or consulting",
+  "Something else",
+];
+
+/* One box style for input, select and textarea, so the three controls on this
+   form are visibly the same control at different heights. */
+const BOX =
+  "w-full rounded-[4px] border border-v3-border bg-v3-paper px-[14px] font-grotesk text-[15px] " +
+  "text-v3-text placeholder:text-v3-text-3 transition-colors " +
+  "focus:outline-none focus:border-v3-border-strong " +
+  "focus-visible:ring-2 focus-visible:ring-v3-redline focus-visible:ring-offset-2";
+
+const LABEL = "font-mono text-v3-label uppercase text-v3-text-2";
+
+function Field({ label, htmlFor, children, className = "" }) {
+  return (
+    <div className={`flex min-w-px flex-col gap-[8px] ${className}`}>
+      <label htmlFor={htmlFor} className={LABEL}>
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
 
 const Contact = () => {
   const [formStatus, setFormStatus] = useState(null);
@@ -27,7 +76,10 @@ const Contact = () => {
       });
       const result = await res.json();
       if (result.success) {
-        setFormStatus({ type: "success", message: "Message sent. I'll get back to you within 24 hours." });
+        setFormStatus({
+          type: "success",
+          message: "Message sent. I'll get back to you within 24 hours.",
+        });
         event.target.reset();
       } else {
         setFormStatus({ type: "error", message: "Something went wrong. Please try again." });
@@ -39,192 +91,193 @@ const Contact = () => {
     }
   };
 
-  // A field is a line to write on, not a filled capsule. The underline keeps
-  // the form on the same hairline grammar as the rest of the site.
-  const inputClass =
-    "bg-transparent border-0 border-b border-line rounded-none px-0 py-3 text-[0.9375rem] text-ink placeholder-ink-ghost w-full " +
-    "focus:outline-none focus:border-ink transition-colors duration-200";
-
   return (
-    <div className="font-ui bg-surface min-h-screen text-ink">
+    <div className="min-h-screen bg-v3-paper font-grotesk text-v3-text">
       <SeoHead
         title="Contact Suman Sourabh | Product Designer — AI & 0-to-1 Products"
-        description="Get in touch with Suman Sourabh about product design roles, AI-native design work, or design questions."
-        keywords="contact, product designer, hire product designer, ui/ux designer, AI-native design"
+        description="Hiring a product designer for AI products or design systems? Full-time roles first, contract work if the problem is right. Reply within 24 hours."
+        keywords="contact, product designer, hire product designer, ui/ux designer, AI-native design, design systems"
         canonicalUrl="/contact"
       />
       <Navbar />
-            <main id="main">
 
-      {/* ── Page wrapper ──
-          The three blurred colour blobs and the white 40px grid that used to
-          sit here were dark-theme leftovers: white lines at 3% are invisible
-          on a white page, and the blobs were the only gradients left on the
-          site. The plus grid is the one the hero and footer already use. */}
-      <section className="relative bg-surface bg-plusgrid overflow-hidden pt-32 pb-24 px-6">
-
-        <div className="max-w-6xl mx-auto relative z-10">
-
-          {/* Two-column layout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-
-            {/* ── LEFT: Context panel ── */}
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-5">
-                Let&apos;s connect
-              </p>
-              <h1 className="font-display text-5xl md:text-6xl font-normal text-ink leading-[1.05] tracking-[-0.02em] mb-5">
-                Let&apos;s build <span className="text-ink-faint italic">something.</span>
+      <main id="main">
+        <Container className="pb-[64px] pt-[48px] lg:pb-[104px] lg:pt-[72px]">
+          <div className="flex flex-col items-start justify-between gap-[40px] lg:flex-row lg:gap-[40px]">
+            {/* Pitch — node 14:764 */}
+            <div className="flex w-full flex-col items-start gap-[28px] lg:w-[540px] lg:shrink-0">
+              <p className="font-mono text-v3-label uppercase text-v3-redline-text">Contact</p>
+              <h1 className="font-grotesk text-[36px] font-medium leading-[1.04] tracking-[-1.08px] text-v3-text sm:text-v3-h1">
+                Hiring a product designer for AI? Let&rsquo;s talk.
               </h1>
-              <p className="text-ink-muted text-[0.9375rem] leading-[1.7] mb-12 max-w-sm">
-                Whether it&apos;s a full-time role, a project, or you just want to talk design — I&apos;m here.
+              <p className="max-w-[500px] font-grotesk text-v3-body-l text-v3-text-2">
+                Full-time design roles first; contract work if the problem is right. I reply
+                within 24 hours.
               </p>
 
-              {/* Contact lines. The address is the affordance — same as the
-                  footer — rather than a tile that hides it behind an icon. */}
-              <div className="space-y-6 mb-12">
-                <a
-                  href="mailto:sumansourabh9155@gmail.com"
-                  className="group block border-t border-line pt-5"
-                >
-                  <p className="text-[11px] text-ink-faint uppercase tracking-[0.18em] mb-2 flex items-center gap-2">
-                    <Mail size={13} className="text-ink-faint" /> Email
-                  </p>
-                  <p className="text-[0.9375rem] text-ink inline-flex items-center gap-2 border-b border-line-strong group-hover:border-ink transition-colors pb-0.5">
-                    sumansourabh9155@gmail.com
-                    <ArrowRight size={14} className="text-ink-ghost group-hover:text-ink group-hover:translate-x-0.5 transition-all duration-200 shrink-0" />
-                  </p>
-                </a>
+              <dl className="w-full border-t border-v3-border-strong">
+                {DETAILS.map(({ k, v, href, external }) => (
+                  <div
+                    key={k}
+                    className="flex flex-col gap-[2px] border-b border-v3-border py-[14px] sm:flex-row sm:items-baseline sm:gap-[24px]"
+                  >
+                    <dt className="font-mono text-v3-label uppercase text-v3-text-3 sm:w-[120px] sm:shrink-0">
+                      {k}
+                    </dt>
+                    <dd className="min-w-px font-grotesk text-[16px] text-v3-text">
+                      {href ? (
+                        <a
+                          href={href}
+                          {...(external
+                            ? { target: "_blank", rel: "me noopener noreferrer" }
+                            : {})}
+                          className="break-all font-medium underline decoration-from-font underline-offset-2 hover:decoration-v3-redline"
+                        >
+                          {v}
+                        </a>
+                      ) : (
+                        v
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
-                <a
-                  href="https://www.linkedin.com/in/sumansourabh9155/"
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="group block border-t border-line pt-5"
-                >
-                  <p className="text-[11px] text-ink-faint uppercase tracking-[0.18em] mb-2 flex items-center gap-2">
-                    <Linkedin size={13} className="text-ink-faint" /> LinkedIn
-                  </p>
-                  <p className="text-[0.9375rem] text-ink inline-flex items-center gap-2 border-b border-line-strong group-hover:border-ink transition-colors pb-0.5">
-                    linkedin.com/in/sumansourabh9155
-                    <ArrowRight size={14} className="text-ink-ghost group-hover:text-ink group-hover:translate-x-0.5 transition-all duration-200 shrink-0" />
-                  </p>
-                </a>
-              </div>
-
-              {/* Availability */}
-              <div className="border-t border-line pt-5">
-                <p className="text-[11px] text-ink-faint uppercase tracking-[0.18em] mb-2 flex items-center gap-2">
-                  <Clock size={13} className="text-ink-faint" /> Availability
-                </p>
-                <p className="text-[0.9375rem] text-ink flex items-center gap-2.5">
-                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-ink/40 shrink-0" />
-                  Open to full-time &amp; consulting roles
-                </p>
-              </div>
+              <figure className="flex items-start gap-[18px] border-l-2 border-v3-redline pl-[22px]">
+                <img
+                  src={samira}
+                  alt="Samira Pujari"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  decoding="async"
+                  className="size-[64px] shrink-0 object-cover"
+                />
+                <div className="flex max-w-[340px] flex-col gap-[10px]">
+                  <blockquote className="font-grotesk text-v3-h4 font-medium leading-[1.35] text-v3-text">
+                    &ldquo;He is the person who, if he commits, delivers with utmost
+                    excellence.&rdquo;
+                  </blockquote>
+                  <figcaption className="font-mono text-[12px] leading-[1.5] text-v3-text-2">
+                    Samira Pujari &mdash; Founder, RaikarsGoodVibes
+                  </figcaption>
+                </div>
+              </figure>
             </div>
 
-            {/* ── RIGHT: Form ── */}
-            <div className="border-t border-line pt-8">
-              <h2 className="font-display text-[1.75rem] font-normal text-ink mb-1 leading-tight">Send a message</h2>
-              <p className="text-[0.8125rem] text-ink-faint mb-8">I respond within 24 hours.</p>
+            {/* Form — node 14:786 */}
+            <div className="w-full rounded-[4px] bg-v3-sunk p-[24px] sm:p-[32px] lg:w-[600px] lg:shrink-0 lg:p-[40px]">
+              <h2 className="font-grotesk text-v3-h3 text-v3-text">Send a message</h2>
 
-              {/* Status alert */}
               {formStatus && (
-                <div
+                <p
                   role="status"
                   aria-live="polite"
-                  className={`mb-6 pl-4 py-1 text-[0.875rem] border-l-2 ${
+                  className={`mt-[20px] border-l-2 py-[2px] pl-[14px] font-grotesk text-v3-body-s ${
                     formStatus.type === "success"
-                      ? "border-ink text-ink"
-                      : "border-red-700 text-red-700"
+                      ? "border-v3-border-strong text-v3-text"
+                      : "border-[#b42318] text-[#b42318]"
                   }`}
                 >
                   {formStatus.message}
-                </div>
+                </p>
               )}
 
-              <form onSubmit={onSubmit} className="space-y-7">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Name*"
-                    className={inputClass}
-                    required
-                  />
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Email*"
-                    className={inputClass}
-                    required
-                  />
+              <form onSubmit={onSubmit} className="mt-[20px] flex flex-col gap-[20px]">
+                <div className="flex flex-col gap-[20px] sm:flex-row sm:gap-[16px]">
+                  <Field label="Name*" htmlFor="c-name" className="flex-1">
+                    <input
+                      id="c-name"
+                      type="text"
+                      name="name"
+                      required
+                      autoComplete="name"
+                      placeholder="Your name"
+                      className={`${BOX} h-[48px]`}
+                    />
+                  </Field>
+                  <Field label="Email*" htmlFor="c-email" className="flex-1">
+                    <input
+                      id="c-email"
+                      type="email"
+                      name="email"
+                      required
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      className={`${BOX} h-[48px]`}
+                    />
+                  </Field>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                <Field label="Company & role (optional)" htmlFor="c-company">
                   <input
-                    type="tel"
-                    name="tel"
-                    placeholder="Phone (optional)"
-                    className={inputClass}
+                    id="c-company"
+                    type="text"
+                    name="company"
+                    autoComplete="organization"
+                    placeholder="e.g. Acme · Senior Product Designer"
+                    className={`${BOX} h-[48px]`}
                   />
-                  {/* `appearance-none` strips the native arrow. On the old
-                      filled field the box itself still read as a control; on a
-                      bare underline nothing would have said "this opens", so
-                      the chevron is drawn back in. */}
+                </Field>
+
+                <Field label="Subject*" htmlFor="c-subject">
+                  {/* `appearance-none` strips the platform arrow so the control
+                      matches the inputs; the ▾ the design draws is added back
+                      as a non-interactive overlay. */}
                   <div className="relative">
                     <select
+                      id="c-subject"
                       name="subject"
-                      className={inputClass + " appearance-none pr-7 cursor-pointer"}
                       required
                       defaultValue=""
+                      className={`${BOX} h-[48px] cursor-pointer appearance-none pr-[34px]`}
                     >
-                      <option value="" disabled>Select a subject*</option>
-                      <option value="hire">Hire — Full Time</option>
-                      <option value="project">Project / Contract</option>
-                      <option value="other">Other</option>
+                      <option value="" disabled>
+                        Choose one
+                      </option>
+                      {SUBJECTS.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
                     </select>
-                    <ChevronDown
-                      size={15}
+                    <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-ink-faint"
-                    />
+                      className="pointer-events-none absolute right-[14px] top-1/2 -translate-y-1/2 font-grotesk text-[15px] text-v3-text-2"
+                    >
+                      ▾
+                    </span>
                   </div>
+                </Field>
+
+                <Field label="Message*" htmlFor="c-message">
+                  <textarea
+                    id="c-message"
+                    name="message"
+                    required
+                    rows="5"
+                    placeholder="Role, team, and what you’d want me to own"
+                    className={`${BOX} h-[150px] resize-y py-[14px] leading-[1.5]`}
+                  />
+                </Field>
+
+                <div className="flex flex-wrap items-center justify-between gap-[16px]">
+                  <p className="font-mono text-[12px] text-v3-text-2">* required</p>
+                  <Button type="submit" disabled={loading} className="disabled:opacity-60">
+                    {loading ? "Sending…" : "Send message →"}
+                  </Button>
                 </div>
-
-                <textarea
-                  name="issue"
-                  placeholder="Your message — role, opportunity, or question*"
-                  className={inputClass + " resize-none"}
-                  rows="5"
-                  required
-                />
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className={`inline-flex items-center gap-2 px-7 py-3.5 text-[0.9375rem] font-medium rounded-full transition-colors duration-200 ${
-                    loading
-                      ? "bg-surface-3 text-ink-faint cursor-not-allowed"
-                      // The primary action on this page, so it reads as one:
-                      // solid ink, lightening a step on hover — the same
-                      // control as "Read the case study" on the landing page.
-                      // It was a pale chip that went lime, and my first pass at
-                      // removing the lime left dark text on a dark fill.
-                      : "bg-ink text-surface hover:bg-ink-soft active:scale-[0.99]"
-                  }`}
-                >
-                  {loading ? "Sending…" : "Send Message"}
-                  {!loading && <ArrowRight size={16} />}
-                </button>
               </form>
             </div>
           </div>
-        </div>
-      </section>
-            </main>
-            <Footer />
+        </Container>
+      </main>
+
+      <footer className="bg-v3-sunk py-[24px]">
+        <Container>
+          <Colophon />
+        </Container>
+      </footer>
     </div>
   );
 };

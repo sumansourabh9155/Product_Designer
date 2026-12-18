@@ -1,7 +1,10 @@
 import "../App.css";
+import DecisionLog from "../components/Landingsection/DecisionLog";
 import HeroSection from "../components/Landingsection/HeroSection";
+import HowIWork from "../components/Landingsection/HowIWork";
 import Navbar from "../components/Navbar";
 import SeoHead from "../components/SeoHead";
+import { Container } from "../components/Landingsection/pmUi";
 
 // These were code-split, so the initial payload was Navbar + Hero and each
 // section streamed in on scroll.
@@ -17,16 +20,13 @@ import SeoHead from "../components/SeoHead";
 // very likely faster in practice as well as readable without JavaScript.
 import Projects from "../components/Landingsection/Projects";
 import DesignShowcase from "../components/Landingsection/DesignShowcase";
-import Testimonial from "../components/Landingsection/Testimonial";
 import Speaking from "../components/Landingsection/Speaking";
 import Faq from "../components/Landingsection/Faq";
 import Footer from "../components/Footer";
 
 const LandingPage = () => {
   return (
-    // `font-ui` scopes the editorial pairing to this page. Inner pages keep
-    // IBM Plex until the rest of the site is brought across.
-    <div className="font-ui">
+    <div className="bg-v3-paper font-grotesk text-v3-text">
       <SeoHead
         title="Suman Sourabh | Product Designer — AI-Native UX, Design Systems, 0-to-1"
         description="Product Designer with a CS/ML background. I bring AI-native UX, design systems, and end-to-end product design—research to shipped UI—to early-to-mid-stage SaaS teams."
@@ -42,7 +42,7 @@ const LandingPage = () => {
       <a
         href="#main"
         className="fixed top-3 left-3 z-[60] -translate-y-[300%] focus:translate-y-0 transition-transform
-          bg-ink text-surface px-5 py-2.5 rounded-full text-sm font-medium"
+          bg-v3-inverse text-v3-paper px-5 py-2.5 rounded-[4px] text-sm font-medium"
       >
         Skip to content
       </a>
@@ -52,22 +52,23 @@ const LandingPage = () => {
       {/* One <main> per page, so the boundary between chrome and content is
           explicit. There was none — and the hero was a second role="banner"
           alongside the header's implicit one, which is invalid. */}
-      <main id="main" className="relative bg-surface">
-        <HeroSection />
+      <main id="main" className="bg-v3-paper font-grotesk text-v3-text">
+        <Container>
+          <HeroSection />
+          <Projects />
+          <HowIWork />
+          <DesignShowcase />
+        </Container>
 
-        {/* The work leads, and takes the most room. */}
-        <Projects />
-        <DesignShowcase />
+        {/* Full-bleed: the inverse band runs edge to edge and carries its own
+            1240 column, so it can't sit inside the page container. The
+            testimonial now lives in the footer band. */}
+        <DecisionLog />
 
-        {/* Then the person. */}
-        <Testimonial />
-
-        {/* FAQ before the talks. The FAQ answers what a recruiter came to find
-            out — remote or on-site, notice period, what he actually owned.
-            Speaking is good signal but nobody is hired for it, so it stops
-            standing between the testimonial and the questions. */}
-        <Faq />
-        <Speaking />
+        <Container>
+          <Speaking />
+          <Faq />
+        </Container>
       </main>
 
       <Footer />

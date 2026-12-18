@@ -338,7 +338,7 @@ export default function InquiryProtocol() {
 
       {/* Top bar */}
       <div className="max-w-5xl w-full mx-auto px-4 md:px-8 flex justify-between items-center pt-6 md:pt-10 pb-4 md:pb-6 shrink-0">
-        <span className="text-xs md:text-sm font-mono font-bold tracking-[0.15em] uppercase text-accent-ink">
+        <span className="text-xs md:text-sm font-mono font-bold tracking-[0.04em] uppercase text-accent-ink">
           The Inquiry Protocol
         </span>
         <span className="text-xs md:text-sm text-ink-ghost font-mono">
@@ -353,7 +353,7 @@ export default function InquiryProtocol() {
             <button
               key={c.key}
               onClick={() => setFilter(c.key)}
-              className={`shrink-0 px-3 md:px-4 py-1.5 md:py-2 rounded-full text-[0.72rem] md:text-xs font-mono border transition-all duration-150
+              className={`shrink-0 px-3 md:px-4 py-1.5 md:py-2 rounded-[4px] text-[0.72rem] md:text-xs font-mono border transition-all duration-150
                 ${filter === c.key
                   ? "border-accent-ink/40 text-accent-ink bg-accent/25"
                   : "border-line text-ink-faint bg-surface-3/70 hover:text-ink-soft"
@@ -380,7 +380,7 @@ export default function InquiryProtocol() {
           {!flipped ? (
             /* ── FRONT ── */
             <div className="flex flex-col justify-center flex-1">
-              <span className={`text-[0.62rem] md:text-xs font-bold tracking-[0.1em] uppercase px-2.5 py-1 md:px-3 md:py-1.5 rounded-full w-fit mb-5 md:mb-8 ${CAT_STYLES[card.cat] || ""}`}>
+              <span className={`text-[0.62rem] md:text-xs font-bold tracking-[0.1em] uppercase px-2.5 py-1 md:px-3 md:py-1.5 rounded-[4px] w-fit mb-5 md:mb-8 ${CAT_STYLES[card.cat] || ""}`}>
                 {card.cat}
               </span>
               <p className="font-heading text-xl md:text-3xl lg:text-4xl font-medium leading-relaxed md:leading-snug mb-6 md:mb-10">{card.q}</p>

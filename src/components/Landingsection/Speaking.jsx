@@ -1,126 +1,124 @@
-import Podium from "../../assets/events/01-speaking-at-the-podium.jpg";
-import ColourWorkshop from "../../assets/events/03-colour-psychology-workshop.jpg";
-import OnScreen from "../../assets/events/04-teaching-design-on-screen.jpg";
-import FigmaCert from "../../assets/events/05-figma-bootcamp-certificate.jpg";
-import GuestOfHonour from "../../assets/events/06-guest-of-honour.jpg";
-import LectureHall from "../../assets/events/07-the-lecture-hall.jpg";
-import BubbleLineup from "../../assets/events/08-bubble-boot-lineup.jpg";
-import WorkingRoom from "../../assets/events/11-working-the-room.jpg";
+import atLectern from "../../assets/events/01-speaking-at-the-podium.jpg";
+import colourWorkshop from "../../assets/events/03-colour-psychology-workshop.jpg";
+import guestOfHonour from "../../assets/events/06-guest-of-honour.jpg";
+import handsOnHelp from "../../assets/events/11-working-the-room.jpg";
+import lectureHall from "../../assets/events/07-the-lecture-hall.jpg";
+import liveWalkthrough from "../../assets/events/04-teaching-design-on-screen.jpg";
+import speakerCertificate from "../../assets/events/05-figma-bootcamp-certificate.jpg";
+import { SectionHead } from "./pmUi";
 
 /**
- * Talks & workshops.
+ * 05 — Teaching & building. Figma node 22:1431.
  *
- * Deliberately placed after the case studies and testimonial: the work makes
- * the argument, this supports it — so it is sized like support. It used to run
- * to 1.7 screens of bordered cards, a 3x3 photo grid and two more cards
- * restating the point; the credential is three talks and a room full of
- * students, which is a list, a contact sheet and a sentence.
+ * Two hairline-ruled columns, then two photo rows. The photos are the files
+ * already in src/assets/events — same shots as the Figma placements, at their
+ * original resolution rather than re-encoded Figma exports.
  *
- * Photos use object-cover; posters and certificates use object-contain so
- * their text stays readable.
+ * The design sets exact pixel widths per photo (215 / 381 / 382 / 286 / 540),
+ * which are really just aspect ratios on a 1240 row. They're expressed here as
+ * flex-grow ratios so the row fills any width and keeps the drawn proportions,
+ * instead of locking to 1440 and overflowing everywhere else.
  */
-const GALLERY = [
-  { src: Podium, fit: "cover", alt: "Suman Sourabh presenting from a lectern to a lecture hall" },
-  { src: ColourWorkshop, fit: "contain", alt: "Poster for the workshop 'Psychology of Colours in Graphic Design' at Lovely Professional University, September 2023" },
-  { src: OnScreen, fit: "cover", alt: "Design work projected on screen while students follow along at their machines" },
-  { src: GuestOfHonour, fit: "contain", alt: "Guest of Honour award from TechStack for Geeky Hours, in collaboration with NSCC" },
-
-  { src: WorkingRoom, fit: "cover", alt: "Walking the room during a workshop, helping students at their machines" },
-  { src: BubbleLineup, fit: "contain", alt: "Bubble Boot online bootcamp poster listing the four speakers, including Suman Sourabh on the UI/UX track" },
-  { src: LectureHall, fit: "cover", alt: "Presenting to a seated lecture hall audience" },
-  { src: FigmaCert, fit: "contain", alt: "Certificate of appreciation as a speaker at the TechStack Figma Bootcamp, November 2022" },
-];
-
-const TALKS = [
+const WORKSHOPS = [
   {
     title: "Psychology of Colours in Graphic Design",
-    org: "SPADE · Lovely Professional University",
-    when: "Sep 2023",
+    meta: "SPADE · Lovely Professional University · Sep 2023",
   },
-  {
-    title: "Figma Bootcamp",
-    org: "TechStack",
-    when: "Nov 2022",
-  },
-  {
-    title: "Bubble Boot — UI/UX track",
-    org: "BubbleUp Community",
-    when: "Dec 2022",
-  },
+  { title: "Figma Bootcamp", meta: "TechStack · Nov 2022" },
+  { title: "Bubble Boot — UI/UX track", meta: "BubbleUp Community · Dec 2022" },
 ];
+
+const BUILDING = [
+  { value: "₹60,000", body: "Profit in month one from a D2C bedsheet brand I founded" },
+  {
+    value: "1,200+",
+    body: "Copies of my Figma Community designs; one landing page replicated 500+ times",
+  },
+  { value: "1st", body: "Kotlin Hackathon conducted by Google for students" },
+];
+
+const ROW_ONE = [
+  { src: atLectern, caption: "Presenting at LPU", grow: 215 },
+  { src: liveWalkthrough, caption: "Live Figma walkthrough while the lab follows along", grow: 381 },
+  { src: handsOnHelp, caption: "Hands-on help during the session", grow: 381 },
+  { src: lectureHall, caption: "A full lecture hall", grow: 215 },
+];
+
+const ROW_TWO = [
+  { src: colourWorkshop, caption: "Psychology of Colours workshop, Sep 2023", grow: 382 },
+  { src: guestOfHonour, caption: "Guest of Honour award, TechStack", grow: 286 },
+  { src: speakerCertificate, caption: "Speaker certificate, TechStack Figma Bootcamp", grow: 540 },
+];
+
+function PhotoRow({ items, ratio }) {
+  return (
+    <div className="flex flex-col gap-[16px] sm:flex-row">
+      {items.map(({ src, caption, grow }) => (
+        <figure
+          key={caption}
+          className="flex min-w-px flex-col gap-[8px]"
+          style={{ flex: `${grow} 1 0%` }}
+        >
+          <img
+            src={src}
+            alt={caption}
+            loading="lazy"
+            decoding="async"
+            className="w-full object-cover"
+            style={{ aspectRatio: ratio }}
+          />
+          <figcaption className="font-mono text-[12px] leading-[1.45] text-v3-text-2">
+            {caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 const Speaking = () => {
   return (
     <section
       id="speaking"
       aria-labelledby="speaking-heading"
-      className="scroll-mt-24 bg-cream py-24 px-6"
+      className="scroll-mt-[96px] py-[64px] lg:py-[112px]"
     >
-      <div className="max-w-6xl mx-auto">
+      <SectionHead
+        index="05"
+        label="Teaching &amp; building"
+        title={<span id="speaking-heading">I teach this, and I&rsquo;ve run a business.</span>}
+        aside="Teaching a room of 200 to use Figma is the fastest way to find out whether you really understand it."
+      />
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:items-start">
-
-          {/* The claim */}
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-5">
-              Talks &amp; workshops
-            </p>
-            <h2
-              id="speaking-heading"
-              className="font-display text-4xl md:text-5xl font-normal text-ink leading-[1.1] [text-wrap:balance]"
-            >
-              I teach this,{" "}
-              <span className="text-ink-faint italic">not just do it.</span>
-            </h2>
-            <p className="text-ink-muted text-[0.9375rem] leading-[1.7] mt-6 max-w-md">
-              Three design workshops for students — colour theory, Figma, and taking an
-              idea from a blank canvas to something you can click. Each for 150&ndash;200
-              attendees, mostly full computer labs working along live. Explaining a
-              decision to a room who has never made one is the fastest way to find out
-              whether you actually understand it.
-            </p>
-          </div>
-
-          {/* The record. Rows with a hairline, not three bordered cards with
-              lime icon tiles — a list of three things is a list. */}
-          <div>
-            <dl>
-              {TALKS.map((t) => (
-                <div
-                  key={t.title}
-                  className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line py-5 first:border-t-0 first:pt-0"
-                >
-                  <dt className="text-ink text-[0.9375rem] font-medium">{t.title}</dt>
-                  <dd className="text-[11px] uppercase tracking-[0.14em] text-ink-faint whitespace-nowrap">
-                    {t.when}
-                  </dd>
-                  <dd className="w-full text-ink-faint text-[0.8125rem]">{t.org}</dd>
-                </div>
-              ))}
-            </dl>
-
-          </div>
-        </div>
-
-        {/* The rooms, at a size you can actually read. This is the community
-            and teaching side of the record, so it gets real estate rather than
-            a row of thumbnails — three across, full width of the measure. */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mt-14">
-          {GALLERY.map((g) => (
-            <div
-              key={g.alt}
-              className="relative overflow-hidden rounded-sm bg-surface-3 aspect-[4/3]"
-            >
-              <img
-                src={g.src}
-                alt={g.alt}
-                loading="lazy"
-                decoding="async"
-                className={`w-full h-full ${g.fit === "contain" ? "object-contain p-3" : "object-cover"}`}
-              />
+      <div className="mt-[36px] flex flex-col gap-[40px] lg:flex-row lg:gap-[56px]">
+        <div className="min-w-px flex-1 border-t border-v3-border-strong pt-[14px]">
+          <p className="font-mono text-v3-label uppercase text-v3-text-3">
+            Workshops · 150–200 attendees each
+          </p>
+          {WORKSHOPS.map(({ title, meta }) => (
+            <div key={title} className="flex flex-col gap-[4px] border-b border-v3-border py-[14px]">
+              <p className="font-grotesk text-[17px] font-semibold text-v3-text">{title}</p>
+              <p className="font-mono text-[12px] leading-[1.5] text-v3-text-2">{meta}</p>
             </div>
           ))}
         </div>
+
+        <div className="min-w-px flex-1 border-t border-v3-border-strong pt-[14px]">
+          <p className="font-mono text-v3-label uppercase text-v3-text-3">Building</p>
+          {BUILDING.map(({ value, body }) => (
+            <div key={value} className="flex items-baseline gap-[20px] border-b border-v3-border py-[14px]">
+              <p className="w-[110px] shrink-0 font-grotesk text-[24px] font-medium text-v3-text tabular sm:w-[130px]">
+                {value}
+              </p>
+              <p className="min-w-px flex-1 font-grotesk text-v3-body-s text-v3-text-2">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-[36px] flex flex-col gap-[20px]">
+        <PhotoRow items={ROW_ONE} ratio="215 / 286" />
+        <PhotoRow items={ROW_TWO} ratio="382 / 382" />
       </div>
     </section>
   );

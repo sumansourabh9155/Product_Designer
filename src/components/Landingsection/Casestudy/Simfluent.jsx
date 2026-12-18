@@ -36,15 +36,15 @@ const Simfluent = () => {
             <main id="main">
 
             {/* ================= HERO ================= */}
-            <section className="bg-surface bg-plusgrid pt-32 pb-24 px-6">
-                <div className="max-w-6xl mx-auto">
+            <section className="bg-surface pt-[48px] lg:pt-[72px] pb-24 px-6">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Left-aligned, like every other page on the site. A centred
                         column here was the one place the site changed axis, and it
                         made the case study read as a separate microsite. */}
                     <div className="max-w-3xl mb-12">
                         <Badge>HR Tech &middot; B2B SaaS &middot; AI-Native</Badge>
 
-                        <h1 className="font-display text-[3.25rem] md:text-7xl font-normal text-ink tracking-[-0.02em] leading-[0.95] mb-6">
+                        <h1 className="font-display text-[3.25rem] md:text-7xl font-medium text-ink tracking-[-0.02em] leading-[0.95] mb-6">
                             Simfluent
                         </h1>
                         <p className="text-lg text-ink-muted leading-[1.6] max-w-2xl">
@@ -151,10 +151,10 @@ const Simfluent = () => {
 
             {/* ================= THE PROBLEM ================= */}
             <section id="problem" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-12">
                         <Badge>The Problem</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Hiring lived in inboxes.{" "}
                             <span className="text-ink-muted">Nobody could see the pipeline.</span>
                         </h2>
@@ -193,10 +193,10 @@ const Simfluent = () => {
 
             {/* ================= RESEARCH & DEFINITION ================= */}
             <section id="research" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-12">
                         <Badge>Research & Definition</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Screens came last.{" "}
                             <span className="text-ink-muted">The research came first.</span>
                         </h2>
@@ -235,10 +235,10 @@ const Simfluent = () => {
 
             {/* ================= THE INSIGHT ================= */}
             <section id="insight" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-6">
                         <Badge>The Insight</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             The bottleneck wasn&apos;t sourcing.{" "}
                             <span className="text-ink-muted">It was waiting.</span>
                         </h2>
@@ -284,10 +284,10 @@ const Simfluent = () => {
 
             {/* ================= DESIGN DECISIONS ================= */}
             <section id="decisions" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-14">
                         <Badge>How I&apos;m Designing It</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight tracking-[-0.025em]">
                             Six decisions doing the heavy lifting.
                         </h2>
                     </div>
@@ -442,10 +442,10 @@ const Simfluent = () => {
 
             {/* ================= SCREEN FLOW ================= */}
             <section id="product" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-10">
                         <Badge>The Product</Badge>
-                        <h2 className="font-display text-3xl md:text-4xl font-normal text-ink leading-tight mb-4">
+                        <h2 className="font-display text-3xl md:text-4xl font-medium text-ink leading-tight mb-4 tracking-[-0.025em]">
                             Simfluent, screen by screen.
                         </h2>
                         <p className="text-ink-muted text-base leading-relaxed">
@@ -465,10 +465,10 @@ const Simfluent = () => {
 
             {/* ================= WHERE IT STANDS ================= */}
             <section id="status" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-12">
                         <Badge>Where It Stands</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Shipping now &mdash; so no vanity metrics.
                         </h2>
                         <p className="text-ink-muted text-base leading-relaxed">
@@ -482,7 +482,7 @@ const Simfluent = () => {
                         <div className="border-t border-line pt-6">
                             <div className="flex items-center gap-2 mb-5">
                                 <CheckCircle2 size={16} className="text-ink-faint" />
-                                <p className="text-ink text-[11px] uppercase tracking-[0.18em]">Designed &amp; in build</p>
+                                <p className="font-mono text-ink text-[11px] uppercase tracking-[0.04em]">Designed &amp; in build</p>
                             </div>
                             <ul className="space-y-3 text-ink-muted text-sm leading-relaxed">
                                 <li>&bull; Triage dashboard, with a separate organisation-wide view</li>
@@ -499,7 +499,7 @@ const Simfluent = () => {
                         <div className="border-t border-line pt-6">
                             <div className="flex items-center gap-2 mb-5">
                                 <Clock size={16} className="text-ink-faint" />
-                                <p className="text-ink text-[11px] uppercase tracking-[0.18em]">Still ahead</p>
+                                <p className="font-mono text-ink text-[11px] uppercase tracking-[0.04em]">Still ahead</p>
                             </div>
                             <ul className="space-y-3 text-ink-muted text-sm leading-relaxed">
                                 <li>&bull; Resource management &mdash; who&apos;s placed where, across clients</li>
@@ -527,9 +527,9 @@ const Simfluent = () => {
                     <div className="mt-16 border-t border-line pt-10">
                         <div className="flex items-center gap-2 mb-5">
                             <ShieldCheck size={16} className="text-ink-faint" />
-                            <p className="text-ink-faint text-[11px] uppercase tracking-[0.18em]">Why this one matters</p>
+                            <p className="font-mono text-ink-faint text-[11px] uppercase tracking-[0.04em]">Why this one matters</p>
                         </div>
-                        <p className="font-display font-normal text-ink text-[1.5rem] md:text-[2rem] leading-[1.3] tracking-[-0.01em] max-w-3xl [text-wrap:balance]">
+                        <p className="font-display font-medium text-ink text-[1.5rem] md:text-[2rem] leading-[1.3] tracking-[-0.025em] max-w-3xl [text-wrap:balance]">
                             This is the messiest, most real problem in the portfolio &mdash; multi-role, high-volume,
                             email-driven, AI-assisted, shipping under real constraints. The design work here is less
                             about a beautiful screen and more about making a complex operational system legible,

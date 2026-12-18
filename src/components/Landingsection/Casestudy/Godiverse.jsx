@@ -27,14 +27,14 @@ const Godiverse = () => {
             <main id="main">
 
             {/* ================= HERO ================= */}
-            <section className="bg-surface bg-plusgrid pt-32 pb-24 px-6">
-                <div className="max-w-6xl mx-auto">
+            <section className="bg-surface pt-[48px] lg:pt-[72px] pb-24 px-6">
+                <div className="max-w-[1240px] mx-auto">
                     {/* Left-aligned, on the page's own margin — the rest of the
                         site never centres a column, and this was the one place a
                         reader's eye had to reset. */}
                     <div className="max-w-3xl mb-12">
                         <Badge>SaaS &middot; Resume Builder &middot; AI Integration</Badge>
-                        <h1 className="font-display text-[3.25rem] md:text-7xl font-normal text-ink leading-[0.95] tracking-[-0.02em] mb-6">
+                        <h1 className="font-display text-[3.25rem] md:text-7xl font-medium text-ink leading-[0.95] tracking-[-0.02em] mb-6">
                             GoDiverse{" "}
                             <span className="text-ink-faint">Resume Builder</span>
                         </h1>
@@ -142,10 +142,10 @@ const Godiverse = () => {
 
             {/* ================= WHY I OWNED PRODUCT DECISIONS ================= */}
             <section id="context" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl mb-12">
                         <Badge>Context</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Hired as a designer.{" "}
                             <span className="text-ink-muted">Ended up scoping the product.</span>
                         </h2>
@@ -190,12 +190,12 @@ const Godiverse = () => {
 
             {/* ================= PRODUCT STRATEGY ================= */}
             <section id="research" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
 
                     {/* The Problem */}
                     <div className="max-w-3xl mb-14">
                         <Badge>The Problem</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             Resume builders are either too complex{" "}
                             <span className="text-ink-muted">or too generic.</span>
                         </h2>
@@ -275,12 +275,12 @@ const Godiverse = () => {
 
             {/* ================= PRODUCT DECISIONS + AI + DESIGN (SINGLE FLOW) ================= */}
             <section id="decisions" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
 
                     {/* Strategic Bet */}
                     <div className="max-w-3xl mb-14">
                         <Badge>The Strategic Bet</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-6">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-6 tracking-[-0.025em]">
                             One page. One flow.{" "}
                             <span className="text-ink-muted">Three distribution channels.</span>
                         </h2>
@@ -492,14 +492,14 @@ const Godiverse = () => {
                     {/* What didn't work + What I said no to */}
                     <div className="flex flex-col md:flex-row gap-6 mb-14">
                         <div className="flex-1 border-l-2 border-line-strong pl-5">
-                            <p className="text-ink-ghost text-[11px] uppercase tracking-[0.18em] mb-2">What didn&apos;t work first</p>
+                            <p className="font-mono text-ink-ghost text-[11px] uppercase tracking-[0.04em] mb-2">What didn&apos;t work first</p>
                             <p className="text-ink-muted text-sm leading-relaxed">
                                 First version auto-generated the entire resume from a job title. Users didn&apos;t trust it &mdash; the output didn&apos;t feel &ldquo;theirs.&rdquo;
                                 Iterated: <span className="text-ink font-medium">section-level AI assists users trigger manually</span>. Trust went up, completion followed.
                             </p>
                         </div>
                         <div className="flex-1 border-l-2 border-line-strong pl-5">
-                            <p className="text-ink-ghost text-[11px] uppercase tracking-[0.18em] mb-2">What I Said No To</p>
+                            <p className="font-mono text-ink-ghost text-[11px] uppercase tracking-[0.04em] mb-2">What I Said No To</p>
                             <div className="space-y-2 text-ink-muted text-sm">
                                 <div className="flex items-start gap-2">
                                     <span className="text-ink-faint mt-0.5">&times;</span>
@@ -527,7 +527,7 @@ const Godiverse = () => {
 
             {/* ================= OUTCOMES ================= */}
             <section id="outcomes" className="scroll-mt-24 bg-surface py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="border-t border-line pt-10">
                         <Badge>Outcomes</Badge>
                         <p className="text-ink-muted text-sm mb-10 max-w-2xl">
@@ -544,10 +544,10 @@ const Godiverse = () => {
 
             {/* ================= CLOSING ================= */}
             <section id="reflection" className="scroll-mt-24 bg-cream py-20 px-6">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-[1240px] mx-auto">
                     <div className="max-w-3xl">
                         <Badge>The Real Story</Badge>
-                        <h2 className="font-display text-4xl md:text-5xl font-normal text-ink leading-tight mb-8">
+                        <h2 className="font-display text-4xl md:text-5xl font-medium text-ink leading-tight mb-8 tracking-[-0.025em]">
                             Constraints are product decisions.{" "}
                             <span className="text-ink-muted">Not compromises.</span>
                         </h2>

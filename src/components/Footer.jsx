@@ -1,157 +1,97 @@
-import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import samira from "../assets/Img/sam.png";
+import { Button } from "./Landingsection/pmUi";
 
 /**
- * Site footer — shared by every page.
+ * Contact + footer — the v3 closing band.
  *
- * Was a bold sans headline with a lime clause, three monospace column headers
- * and a white grid pattern left over from the dark build (which rendered as
- * nothing on a light page). Now it closes the page the way the rest of it
- * speaks: one serif line, the email as the primary action, links as plain
- * lists.
+ * An off-white band: the ask on the left at H1 size, the testimonial on the
+ * right behind a 2px redline rule, and one mono line of colophon under a
+ * hairline.
  */
+export const EMAIL = "sumansourabh9155@gmail.com";
+export const LINKEDIN = "https://www.linkedin.com/in/sumansourabh9155/";
+
+/**
+ * The mono colophon strip alone. The Contact page is itself the ask, so it
+ * ends on this strip rather than the full band. Exported so the two can never
+ * drift. `id="colophon"` is the target of the hero's design-to-code claim.
+ */
+export const Colophon = ({ className = "" }) => {
+  const year = new Date().getFullYear();
+  return (
+    <div
+      id="colophon"
+      className={`flex flex-col gap-[8px] font-mono text-[12px] leading-[1.5] text-v3-text-2 sm:flex-row sm:justify-between ${className}`}
+    >
+      <p>© {year} Suman Sourabh · Noida, India · Remote or relocation · 30-day notice</p>
+      <p>Designed in Figma · built by me in React &amp; Tailwind</p>
+    </div>
+  );
+};
+
 const Footer = () => {
-    const currentYear = new Date().getFullYear();
-    const EMAIL = "sumansourabh9155@gmail.com";
+  return (
+    <footer className="bg-v3-sunk pb-[32px] pt-[64px] font-grotesk lg:pt-[88px]">
+      <div className="mx-auto w-full max-w-[1240px] px-[20px] md:px-[32px] lg:px-0">
+        <div className="flex flex-col items-start justify-between gap-[40px] lg:flex-row lg:items-end lg:gap-[56px]">
 
-    const links = {
-        explore: [
-            { name: "Selected work", url: "/#case-studies" },
-            { name: "Design work", url: "/#design-gallery" },
-            { name: "About & resume", url: "/resume" },
-            { name: "Contact", url: "/contact" },
-        ],
-        caseStudies: [
-            { name: "Carter", url: "/carter" },
-            { name: "Poppins", url: "/poppins" },
-            { name: "Atlas", url: "/atlas" },
-            { name: "Simfluent", url: "/simfluent" },
-            { name: "GoDiverse", url: "/GoDiverse" },
-        ],
-        social: [
-            { name: "LinkedIn", url: "https://www.linkedin.com/in/sumansourabh9155/" },
-            { name: "GitHub", url: "https://github.com/sumansourabh9155" },
-        ],
-    };
+          <div className="flex flex-col items-start gap-[20px]">
+            <h2 className="max-w-[640px] font-grotesk text-[34px] font-medium leading-[1.04] tracking-[-1.02px] text-v3-text sm:text-v3-h1">
+              Hiring a product designer for AI? Let&rsquo;s talk.
+            </h2>
 
-    const colHead = "text-[11px] uppercase tracking-[0.22em] text-ink-faint mb-5";
-    const colLink = "text-[0.9375rem] text-ink-muted hover:text-ink transition-colors";
+            {/* The address is the affordance — a mail link someone can read,
+                copy and trust, rather than a button that hides it. */}
+            <a
+              href={`mailto:${EMAIL}`}
+              className="break-all font-grotesk text-[18px] font-semibold text-v3-text underline decoration-from-font underline-offset-2 hover:decoration-v3-redline sm:text-[22px]"
+            >
+              {EMAIL}
+            </a>
 
-    return (
-        <footer className="bg-surface bg-plusgrid pb-10">
-            <div aria-hidden="true" className="rule-double" />
-            <div className="px-6">
-                <div className="max-w-6xl mx-auto pt-20 pb-16">
-
-                {/* The close. One statement, one action. */}
-                <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:items-end">
-                    <h2 className="font-display font-normal text-ink text-[2.25rem] sm:text-[3rem] leading-[1.1] tracking-[-0.01em] [text-wrap:balance]">
-                        Looking for a designer who{" "}
-                        <span className="text-ink-faint italic">ships what they design?</span>
-                    </h2>
-
-                    <div className="lg:text-right">
-                        <p className="text-ink-muted text-[0.9375rem] leading-[1.7] mb-6 lg:ml-auto max-w-sm">
-                            I embed into teams, close the strategy-execution gap, and ship
-                            products that move metrics.
-                        </p>
-                        {/* The address itself is the affordance — a mail link people can
-                            read, copy and trust, rather than a button that hides it. */}
-                        <a
-                            href={`mailto:${EMAIL}`}
-                            className="group inline-flex items-center gap-2 font-display text-[1.375rem] sm:text-[1.625rem] text-ink border-b border-line-strong hover:border-ink transition-colors pb-1 break-all"
-                        >
-                            {EMAIL}
-                            <ArrowUpRight
-                                size={20}
-                                className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            />
-                        </a>
-                    </div>
-                </div>
-
-                </div>
+            <div className="flex flex-wrap items-start gap-[12px]">
+              <Button href={`mailto:${EMAIL}`}>Email me</Button>
+              <Button
+                variant="secondary"
+                href={LINKEDIN}
+                target="_blank"
+                rel="me noopener noreferrer"
+              >
+                LinkedIn ↗
+              </Button>
             </div>
-            <div aria-hidden="true" className="rule-double" />
-            <div className="px-6">
-                <div className="max-w-6xl mx-auto">
+          </div>
 
-                {/* Links */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-16">
-                    <div className="col-span-2 md:col-span-1">
-                        <p className={colHead}>Suman Sourabh</p>
-                        <p className="text-[0.9375rem] text-ink-muted leading-[1.7] max-w-xs">
-                            Product Designer with a CS/ML background. I design 0-to-1 AI
-                            products end to end and ship the interface myself.
-                        </p>
-                    </div>
-
-                    <div>
-                        <p className={colHead}>Explore</p>
-                        <ul className="space-y-3">
-                            {links.explore.map((l) => (
-                                <li key={l.name}>
-                                    <Link to={l.url} className={colLink}>{l.name}</Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div>
-                        <p className={colHead}>Case studies</p>
-                        <ul className="space-y-3">
-                            {links.caseStudies.map((l) => (
-                                <li key={l.name}>
-                                    <Link to={l.url} className={colLink}>{l.name}</Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div>
-                        <p className={colHead}>Elsewhere</p>
-                        <ul className="space-y-3">
-                            {links.social.map((l) => (
-                                <li key={l.name}>
-                                    <a
-                                        href={l.url}
-                                        target="_blank"
-                                        rel="me noopener noreferrer"
-                                        className={`${colLink} inline-flex items-center gap-1.5`}
-                                    >
-                                        {l.name}
-                                        <ArrowUpRight size={13} className="text-ink-faint" />
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-
-                </div>
+          <figure className="flex items-start gap-[18px] border-l-2 border-v3-redline pl-[22px]">
+            <img
+              src={samira}
+              alt="Samira Pujari"
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+              className="size-[64px] shrink-0 object-cover"
+            />
+            <div className="flex max-w-[400px] flex-col gap-[10px]">
+              <blockquote className="font-grotesk text-v3-h4 font-medium leading-[1.35] text-v3-text">
+                &ldquo;He is the person who, if he commits, delivers with utmost excellence.&rdquo;
+              </blockquote>
+              <p className="font-grotesk text-v3-body-s text-v3-text-2">
+                &ldquo;Suman worked on our dream project as a Lead. His gift to perfect the
+                designs was seen from the very beginning &mdash; from understanding the
+                founder&rsquo;s vision to executing the minutest details.&rdquo;
+              </p>
+              <figcaption className="font-mono text-[12px] leading-[1.5] text-v3-text-2">
+                Samira Pujari &mdash; Founder, RaikarsGoodVibes
+              </figcaption>
             </div>
-            <div aria-hidden="true" className="rule-double" />
-            <div className="px-6">
-                <div className="max-w-6xl mx-auto">
+          </figure>
+        </div>
 
-                {/* `id` so the hero's "Design-to-code" chip can point at it:
-                    the chip makes a claim, this line is the evidence, and the
-                    evidence is the page the reader is already on. */}
-                <div
-                    id="colophon"
-                    className="scroll-mt-24 flex flex-wrap gap-x-6 gap-y-2 justify-between pt-8"
-                >
-                    <p className="text-xs text-ink-ghost">
-                        © {currentYear} Suman Sourabh · Noida, India · Open to Product Design roles
-                    </p>
-                    <p className="text-xs text-ink-ghost">
-                        Designed and built by me, in React and Tailwind.
-                    </p>
-                </div>
-                </div>
-            </div>
-        </footer>
-    );
+        <Colophon className="mt-[40px] border-t border-v3-border pt-[20px] lg:mt-[56px]" />
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;

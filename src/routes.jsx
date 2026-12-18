@@ -67,14 +67,14 @@ export const redirects = [
 
 export const NotFound = () => (
   <div className="font-ui flex flex-col items-center justify-center min-h-screen bg-surface text-ink gap-4 px-6 text-center">
-    <p className="text-[11px] uppercase tracking-[0.22em] text-ink-faint">404</p>
-    <h1 className="font-display text-4xl font-normal">Page not found</h1>
+    <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-faint">404</p>
+    <h1 className="font-display text-4xl font-medium tracking-[-0.025em]">Page not found</h1>
     <p className="text-ink-muted text-[0.9375rem]">
       The page you&apos;re looking for doesn&apos;t exist or has moved.
     </p>
     <a
       href="/"
-      className="mt-2 bg-ink text-surface px-6 py-3 rounded-full font-medium text-[0.9375rem] hover:bg-ink-soft transition-colors"
+      className="mt-2 bg-ink text-surface px-6 py-3 rounded-[4px] font-medium text-[0.9375rem] hover:bg-ink-soft transition-colors"
     >
       Back to home
     </a>

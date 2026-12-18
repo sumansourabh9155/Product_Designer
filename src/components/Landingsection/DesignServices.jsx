@@ -102,7 +102,7 @@ const DesignServices = () => {
 
           <Link to="/contact">
             <button
-              className="inline-block bg-ink text-surface px-6 py-3 rounded-full font-semibold text-sm hover:bg-surface-2 transition-all shadow-lg"
+              className="inline-block bg-ink text-surface px-6 py-3 rounded-[4px] font-semibold text-sm hover:bg-surface-2 transition-all shadow-lg"
             >
               Let&apos;s Talk Design
             </button>
@@ -140,7 +140,7 @@ const DesignServices = () => {
             {tags.map((tag, i) => (
               <span
                 key={i}
-                className="text-xs text-ink-soft bg-surface-3/70 border border-line px-4 py-2 rounded-full cursor-default"
+                className="text-xs text-ink-soft bg-surface-3/70 border border-line px-4 py-2 rounded-[4px] cursor-default"
               >
                 {tag}
               </span>

@@ -8,7 +8,7 @@ import { Button } from "./Landingsection/pmUi";
  * right behind a 2px redline rule, and one mono line of colophon under a
  * hairline.
  */
-export const EMAIL = "sumansourabh9155@gmail.com";
+export const EMAIL = "ux.sumansourabh@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/sumansourabh9155/";
 
 /**

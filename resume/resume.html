@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Suman Sourabh — Product Designer Resume</title>
+<!--
+  Product Designer résumé, in the format of the PM résumé: A4, Liberation
+  Sans / Arial, bold rules under the section heads, bold key phrases, dates
+  right-aligned in grey.
+
+  Export: open in Chrome and print to PDF (A4, no margins, no headers), or run
+  resume/build.sh.
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  body {
+    width: 210mm;
+    padding: 22pt 30pt 14pt;
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 8.4pt;
+    line-height: 1.34;
+    color: #1a1a1a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  b, strong { font-weight: 700; color: #111; }
+  a { color: inherit; text-decoration: none; }
+
+  h1 {
+    font-size: 25pt;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    color: #111;
+  }
+  .headline { margin-top: 5pt; font-size: 9pt; font-weight: 700; color: #111; }
+  .headline .sep { font-weight: 400; color: #555; margin: 0 4pt; }
+  .contact { margin-top: 3pt; font-size: 7.9pt; color: #555; }
+  .contact .dot { margin: 0 4pt; color: #999; }
+
+  h2 {
+    margin-top: 8.5pt;
+    padding-bottom: 3pt;
+    border-bottom: 1.6pt solid #111;
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #111;
+  }
+  .section-body { margin-top: 5pt; }
+
+  .skills p { margin-bottom: 1.6pt; }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .role { font-size: 8.9pt; font-weight: 700; color: #111; }
+  .when { flex-shrink: 0; font-size: 7.9pt; color: #555; }
+  .note { font-style: italic; color: #444; }
+  .entry + .entry { margin-top: 5pt; }
+
+  .product { margin-top: 5pt; font-weight: 700; color: #111; }
+  .product .meta { font-weight: 400; color: #666; }
+
+  ul { list-style: disc outside; margin-top: 1.5pt; padding-left: 12pt; }
+  li { margin-bottom: 1pt; padding-left: 1pt; }
+  li::marker { font-size: 6.5pt; color: #333; }
+  a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+
+  <h1>SUMAN SOURABH</h1>
+  <p class="headline">
+    Product Designer<span class="sep">|</span>Interaction design, design systems &amp; AI-native UX<span class="sep">|</span>Designs and ships in React
+  </p>
+  <p class="contact">
+    Noida, India<span class="dot">·</span>+91 95235 33329<span class="dot">·</span><a href="mailto:ux.sumansourabh@gmail.com">ux.sumansourabh@gmail.com</a><span class="dot">·</span><a href="https://www.linkedin.com/in/sumansourabh9155/">linkedin.com/in/sumansourabh9155</a><span class="dot">·</span>Portfolio: <a href="https://sumanpd.netlify.app/">sumanpd.netlify.app</a>
+  </p>
+
+  <h2>Summary</h2>
+  <div class="section-body">
+    <p>
+      2.5 years designing AI and B2B products end to end at ShyftLabs, 0-to-1 and at scale, across AdTech (retail media DSP),
+      HealthTech (multi-clinic CMS) and recruiting. I run the research, design the interaction and the system, and build the front end
+      myself in React. <b>3× faster launch with AI · 4.6/5 usability · +16% booking conversion · +41% organic · +30% shipping velocity.</b>
+    </p>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="section-body skills">
+    <p><b>Product design:</b> End-to-end product design, interaction design, information architecture, user research, usability testing, user flows, wireframing, prototyping, visual design, WCAG 2.1 AA</p>
+    <p><b>Design systems:</b> Component library architecture, design tokens, Figma variables, documentation &amp; governance, design-to-code parity</p>
+    <p><b>AI-native design:</b> Agentic &amp; conversational UX, human-AI patterns (clarification, confirmation, recovery, approval gates), prompt design</p>
+    <p><b>Build &amp; tools:</b> React, Tailwind, Python &amp; SQL, Claude API · Figma, Miro, Jira, Linear, Hotjar, Claude Code, Cursor</p>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="section-body">
+    <div class="row">
+      <p class="role">Product Designer · ShyftLabs</p>
+      <p class="when">Jan 2024 – Present · Noida, India</p>
+    </div>
+    <p class="note">End-to-end design for the retail media and platforms portfolio; 1 of 2 designers on Carter's 12-person core team.</p>
+
+    <p class="product">Design System <span class="meta">· every ShyftLabs product</span></p>
+    <ul>
+      <li>Architected the <b>company-wide component library</b> (tokens, variables, states, docs) used by Carter, Atlas, Simfluent, Tonal and SkipTheGroomer; <b>+30% shipping velocity</b>.</li>
+    </ul>
+
+    <p class="product">Carter — Retail Media DSP <span class="meta">· 12 ad network integrations</span></p>
+    <ul>
+      <li><b>Found why campaigns stalled in setup</b> with SQL funnels, 200+ session recordings and 13 interviews, then rebuilt the form as a guided flow (12 → 3 choices per step). <b>Launch rate 61% → 81%</b>, setup time cut 42% (7.1 → 4.1 min); Carter grew from <b>1 to 4 clients</b>.</li>
+      <li><b>Designed the conversational UX for an agentic AI campaign assistant on the Claude API</b>: it drafts from a brief, CSV or Salesforce, flags each input as deduced, confirmed or needs-you, and spec-checks every network. <b>Launch 1.5 h → 30 min (3×)</b>.</li>
+      <li><b>Redesigned the first AI version:</b> advertisers didn't trust auto-filled spend, so it became suggestions beside manual controls.</li>
+      <li><b>Unified 12 per-network workflows into 1 form</b> with one master creative auto-adapted per network; <b>4.6/5</b> in usability testing.</li>
+    </ul>
+
+    <p class="product">Atlas — Healthcare CMS + Booking <span class="meta">· 0-to-1 · 130-site clinic network</span></p>
+    <ul>
+      <li>Sole designer with 2 PMs: took a fragmented 130-site estate <b>0-to-1</b> into a relational CMS and no-code site builder; <b>100+ clinics</b> live.</li>
+      <li>Designed a <b>6-template system</b> (five clinical archetypes plus the brand site, WCAG 2.1 AA), so a new clinic onboards in hours rather than months. <b>Booking conversion up 16%, organic traffic up 41%</b> in 6 months, pages indexed up 74%; won another client network.</li>
+      <li>Prototyped data flows as Claude artifacts to confirm feasibility before Figma; shipped rebuilt flows to production with Claude Code.</li>
+    </ul>
+
+    <p class="product">Simfluent — Recruitment &amp; Resource-Ops Platform <span class="meta">· 0-to-1 · in build</span></p>
+    <ul>
+      <li>Ran discovery with the Senior VP and the 8–10 person recruiting team (interviews, behaviour observation, competitive benchmark) and turned it into the system map, flows and feature priority list for a platform tracking <b>150–200 people in motion</b>.</li>
+      <li><b>Designed waiting time as data:</b> a triage dashboard, a pipeline board with <b>aging alerts</b> on stalled candidates, and SLA tracking.</li>
+      <li>Designed the AI layer that drafts jobs and scores résumés on <b>4 weighted dimensions</b>, always behind a <b>human-approval gate</b>.</li>
+    </ul>
+
+    <p class="product">Poppins — Conversational Personal-Finance App <span class="meta">· iOS + WhatsApp · concept to v1</span></p>
+    <ul>
+      <li>Designed around one explainable <b>"Safe to Spend"</b> number and a two-voice tone; <b>3 working prototypes</b> in ~3 months.</li>
+      <li><b>Stopped at v1 before any engineering spend</b> when the team found the differentiation didn't hold.</li>
+    </ul>
+  </div>
+
+  <h2>Freelance &amp; Early Experience</h2>
+  <div class="section-body">
+    <div class="entry">
+      <div class="row"><p class="role">UI/UX Consultant · GoDiverse</p><p class="when">Oct 2025 – Nov 2025 · UK (remote)</p></div>
+      <ul><li>Designed supplier onboarding, an AI-assisted profile builder and a one-page sales brochure for a UK supplier-diversity SaaS platform.</li></ul>
+    </div>
+    <div class="entry">
+      <div class="row"><p class="role">Product Consultant · Raikar</p><p class="when">Aug 2023 – Feb 2024 · E-commerce</p></div>
+      <ul><li>Owned brand identity, UX/UI and the React/PHP/Oracle SQL build, leading a 5-person team from concept to live storefront.</li></ul>
+    </div>
+    <div class="entry">
+      <div class="row"><p class="role">UI/UX Design Intern · Kraftbase</p><p class="when">Jun 2023 – Aug 2023 · Remote</p></div>
+      <ul><li>Shipped 20+ designs across client brands: app wireframes and mockups, marketing websites and developer handoffs.</li></ul>
+    </div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="section-body">
+    <div class="row">
+      <p class="role">Bachelor of Technology, Computer Science Engineering (Machine Learning)</p>
+      <p class="when">Lovely Professional University · 2020 – 2024</p>
+    </div>
+  </div>
+
+  <h2>Achievements</h2>
+  <div class="section-body">
+    <ul>
+      <li><b>1st place, Kotlin Hackathon conducted by Google</b> for students. Founded a D2C bedsheet brand: <b>₹60,000 profit in month one</b>.</li>
+      <li>Figma Community designs copied <b>1,200+ times</b> (one landing page <b>500+</b>). Led <b>3 public design workshops</b>, 150–200 attendees each.</li>
+    </ul>
+  </div>
+
+</body>
+</html>

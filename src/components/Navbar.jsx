@@ -19,7 +19,7 @@ const LINKS = [
 ];
 
 export const RESUME_PDF = "/Suman_Sourabh_Product_Designer_Resume.pdf";
-const EMAIL = "mailto:sumansourabh9155@gmail.com";
+const EMAIL = "mailto:ux.sumansourabh@gmail.com";
 
 /* `links` lets a page swap the site links for its own set. */
 const Navbar = ({ links = LINKS }) => {

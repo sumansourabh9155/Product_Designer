@@ -5,19 +5,15 @@ import handsOnHelp from "../../assets/events/11-working-the-room.jpg";
 import lectureHall from "../../assets/events/07-the-lecture-hall.jpg";
 import liveWalkthrough from "../../assets/events/04-teaching-design-on-screen.jpg";
 import speakerCertificate from "../../assets/events/05-figma-bootcamp-certificate.jpg";
+import bubbleLineup from "../../assets/events/08-bubble-boot-lineup.jpg";
 import { SectionHead } from "./pmUi";
 
 /**
  * 05 — Teaching & building. Figma node 22:1431.
  *
- * Two hairline-ruled columns, then two photo rows. The photos are the files
- * already in src/assets/events — same shots as the Figma placements, at their
- * original resolution rather than re-encoded Figma exports.
- *
- * The design sets exact pixel widths per photo (215 / 381 / 382 / 286 / 540),
- * which are really just aspect ratios on a 1240 row. They're expressed here as
- * flex-grow ratios so the row fills any width and keeps the drawn proportions,
- * instead of locking to 1440 and overflowing everywhere else.
+ * Two hairline-ruled columns, then a uniform contact sheet: 8 tiles, 4 across,
+ * all 4:3. Photos fill their tile (object-cover); posters and certificates sit
+ * whole on a sunk ground (object-contain) so their text stays readable.
  */
 const WORKSHOPS = [
   {
@@ -37,39 +33,32 @@ const BUILDING = [
   { value: "1st", body: "Kotlin Hackathon conducted by Google for students" },
 ];
 
-const ROW_ONE = [
-  { src: atLectern, caption: "Presenting at LPU", grow: 215 },
-  { src: liveWalkthrough, caption: "Live Figma walkthrough while the lab follows along", grow: 381 },
-  { src: handsOnHelp, caption: "Hands-on help during the session", grow: 381 },
-  { src: lectureHall, caption: "A full lecture hall", grow: 215 },
+const GALLERY = [
+  { src: atLectern, fit: "cover", caption: "Presenting at LPU" },
+  { src: colourWorkshop, fit: "contain", caption: "Psychology of Colours, Sep 2023" },
+  { src: liveWalkthrough, fit: "cover", caption: "Live Figma walkthrough" },
+  { src: guestOfHonour, fit: "contain", caption: "Guest of Honour, TechStack" },
+  { src: handsOnHelp, fit: "cover", caption: "Hands-on help in the lab" },
+  { src: bubbleLineup, fit: "contain", caption: "Bubble Boot, UI/UX track" },
+  { src: lectureHall, fit: "cover", caption: "A full lecture hall" },
+  { src: speakerCertificate, fit: "contain", caption: "Speaker certificate, Figma Bootcamp" },
 ];
 
-const ROW_TWO = [
-  { src: colourWorkshop, caption: "Psychology of Colours workshop, Sep 2023", grow: 382 },
-  { src: guestOfHonour, caption: "Guest of Honour award, TechStack", grow: 286 },
-  { src: speakerCertificate, caption: "Speaker certificate, TechStack Figma Bootcamp", grow: 540 },
-];
-
-function PhotoRow({ items, ratio }) {
+function Gallery() {
   return (
-    <div className="flex flex-col gap-[16px] sm:flex-row">
-      {items.map(({ src, caption, grow }) => (
-        <figure
-          key={caption}
-          className="flex min-w-px flex-col gap-[8px]"
-          style={{ flex: `${grow} 1 0%` }}
-        >
-          <img
-            src={src}
-            alt={caption}
-            loading="lazy"
-            decoding="async"
-            className="w-full object-cover"
-            style={{ aspectRatio: ratio }}
-          />
-          <figcaption className="font-mono text-[12px] leading-[1.45] text-v3-text-2">
-            {caption}
-          </figcaption>
+    <div className="grid grid-cols-2 gap-x-[12px] gap-y-[20px] md:grid-cols-4 md:gap-x-[16px]">
+      {GALLERY.map(({ src, fit, caption }) => (
+        <figure key={caption} className="flex min-w-px flex-col gap-[8px]">
+          <div className="aspect-[4/3] overflow-hidden rounded-[4px] border border-v3-border bg-v3-sunk">
+            <img
+              src={src}
+              alt={caption}
+              loading="lazy"
+              decoding="async"
+              className={`h-full w-full ${fit === "contain" ? "object-contain p-[10px]" : "object-cover"}`}
+            />
+          </div>
+          <figcaption className="font-mono text-[12px] leading-[1.45] text-v3-text-2">{caption}</figcaption>
         </figure>
       ))}
     </div>
@@ -116,9 +105,8 @@ const Speaking = () => {
         </div>
       </div>
 
-      <div className="mt-[36px] flex flex-col gap-[20px]">
-        <PhotoRow items={ROW_ONE} ratio="215 / 286" />
-        <PhotoRow items={ROW_TWO} ratio="382 / 382" />
+      <div className="mt-[36px]">
+        <Gallery />
       </div>
     </section>
   );
